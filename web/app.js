@@ -289,7 +289,7 @@
   }
   function initialen(name) {
     var n = String(name || '').replace(/\b(DDr|Dr|Mag|Prof|Univ|med|dent|Dipl|MSc|BSc|PhD)\.?(in|a)?\b\.?/gi, ' ')
-      .replace(/[^A-Za-zÄÖÜäöüßÀ-ÿ\s-]/g, ' ').trim().split(/[\s-]+/).filter(Boolean);
+      .replace(/[^\p{L}\s-]/gu, ' ').trim().split(/[\s-]+/).filter(function (w) { return w && !/(ärztin|arzt|praxis|ordination|zentrum|therapie|hebamme|^in$)/i.test(w); });
     if (!n.length) return '·';
     return ((n[0][0] || '') + (n.length > 1 ? n[n.length - 1][0] : '')).toUpperCase();
   }
@@ -434,6 +434,38 @@
   }
   function nameVon(e) { return e.name || t('ohne_name'); }
 
+  // ───────────────────────── OpenStreetMap-Daten (fest in der App) ─────────────────────────
+  var OSM = null, osmLaden = null;
+  function ausOsm(x) {
+    var e = ausDb({
+      id: x.i, name: x.n, kategorie: x.k, fachrichtung: x.f || '', strasse: x.s || '', plz: x.z || '', ort: x.o || '',
+      lat: x.a, lng: x.b, telefon: x.t || '', website: x.w || '', oeffnungszeiten: x.h || null, geprueft: false
+    }, false);
+    e.src = 'osm';
+    e.lautName = true;
+    e.gemischt = !!x.m;
+    return e;
+  }
+  function ladeOsm() {
+    if (!osmLaden) {
+      osmLaden = fetch('data/praxen.json')
+        .then(function (r) { return r.ok ? r.json() : { praxen: [] }; })
+        .then(function (d) { OSM = (d.praxen || []).map(ausOsm); OSM.forEach(function (e) { cache[schluessel(e)] = e; }); return OSM; })
+        .catch(function () { OSM = []; return OSM; });
+    }
+    return osmLaden;
+  }
+  function osmSuche(ctx) {
+    return ladeOsm().then(function (liste) {
+      var grenze = ctx.radius * 1.2;
+      return liste.filter(function (e) {
+        if (ctx.kat && e.kat !== ctx.kat) return false;
+        if (ctx.fach && e.fach !== ctx.fach) return false;
+        return km(ctx.lat, ctx.lng, e.lat, e.lng) <= grenze;
+      });
+    });
+  }
+
   // ───────────────────────── Datenquellen ─────────────────────────
   function sbHeaders(extra) {
     var h = { apikey: SB_KEY };
@@ -538,12 +570,16 @@
     zeichnen(true);
 
     var auftraege = [];
+    auftraege.push(osmSuche(ctx));
     if (DEMO) {
-      auftraege.push(Promise.resolve(BEISPIELE.filter(function (b) {
-        if (ctx.kat && b.kategorie !== ctx.kat) return false;
-        if (ctx.fach && b.fachrichtung !== ctx.fach) return false;
-        return true;
-      }).map(function (b) { return ausDb(b, true); })));
+      auftraege.push(ladeOsm().then(function (liste) {
+        if (liste.length) return [];
+        return BEISPIELE.filter(function (b) {
+          if (ctx.kat && b.kategorie !== ctx.kat) return false;
+          if (ctx.fach && b.fachrichtung !== ctx.fach) return false;
+          return true;
+        }).map(function (b) { return ausDb(b, true); });
+      }));
     }
     if (HAS_SB) auftraege.push(sbSuche(ctx).catch(function (e) { S.fehler = e.message; return []; }));
     if (ctx.google) auftraege.push(gSuche(ctx).catch(function (e) { S.fehler = e.message; return []; }));
@@ -585,7 +621,7 @@
     var r = radiusKm();
     var main = [], rest = [];
     S.alle.forEach(function (e) {
-      if (S.nurGeprueft && e.src === 'g') return;
+      if (S.nurGeprueft && (e.src === 'g' || e.src === 'osm')) return;
       if (q && e.src !== 'g') {
         var heu = (nameVon(e) + ' ' + fachKurz(e.kat, e.fach) + ' ' + fachLabel(e.kat, e.fach) + ' ' + e.adresse).toLowerCase();
         if (heu.indexOf(q) === -1) return;
@@ -655,6 +691,7 @@
     if (e.src === 'own') tags.push('<span class="tag">' + esc(t('tag_eigen')) + '</span>');
     if (e.demo) tags.push('<span class="tag demo">' + esc(t('tag_beispiel')) + '</span>');
     else if (e.src === 'g') tags.push('<span class="tag g">' + esc(t('tag_google')) + '</span>');
+    else if (e.src === 'osm') tags.push('<span class="tag g">' + esc(t('tag_name_frau')) + '</span>');
     if (e.offenJetzt === true) tags.push('<span class="tag open">' + esc(t('tag_offen')) + '</span>');
     else if (e.kassen && e.kassen.some(function (k) { return k !== 'Wahlärztin' && k !== 'Privat'; })) tags.push('<span class="tag">' + esc(t('tag_kasse')) + '</span>');
     return '<a class="card" href="' + profilLink(e) + '">' +
@@ -765,7 +802,7 @@
       '</form>' +
       '<div class="section"><div class="label">' + esc(t('spricht')) + '</div><div class="chips">' + chips + '</div></div>' +
       '<div class="section"><div class="label">' + esc(t('bereiche')) + '</div><div class="grid2">' + cats + '</div></div>' +
-      (DEMO ? '<div class="info">' + IC.info() + '<div>' + esc(t('demo')) + '</div></div>' : '') +
+      (DEMO && OSM !== null && !OSM.length ? '<div class="info">' + IC.info() + '<div>' + esc(t('demo')) + '</div></div>' : '') +
       '</div>';
   }
 
@@ -799,7 +836,7 @@
     }
     var n = S.main.length;
     var wort = S.kat ? fachLabel(S.kat, S.fach) : '';
-    html += '<div class="count">' + esc(n === 1 ? t('gefunden1') : (S.kat ? t('gefunden', { n: n, was: wort }) : t('karte_n', { n: n }))) + '</div>';
+    if (n || !S.rest.length) html += '<div class="count">' + esc(n === 1 ? t('gefunden1') : (S.kat ? t('gefunden', { n: n, was: wort }) : t('karte_n', { n: n }))) + '</div>';
     if (n) html += '<div class="list">' + S.main.map(karte).join('') + '</div>';
     else if (!S.rest.length) {
       html += '<div class="empty"><b>' + esc(S.fehler ? t('fehler_titel') : t('leer_titel')) + '</b>' +
@@ -834,7 +871,7 @@
 
     var sub = einzelVon(e);
     var eigen = e.src === 'own';
-    var hinweis = e.demo ? '<span class="tag demo">' + esc(t('beispiel_eintrag')) + '</span>' : (e.src === 'g' ? '<span class="tag g">' + esc(t('google_nb')) + '</span>' : (eigen ? '<span class="tag">' + esc(t('tag_eigen')) + '</span>' : ''));
+    var hinweis = e.demo ? '<span class="tag demo">' + esc(t('beispiel_eintrag')) + '</span>' : (e.src === 'g' ? '<span class="tag g">' + esc(t('google_nb')) + '</span>' : e.src === 'osm' ? '<span class="tag g">' + esc(t('osm_nb')) + '</span>' : (eigen ? '<span class="tag">' + esc(t('tag_eigen')) + '</span>' : ''));
 
     var spricht;
     if (e.sprachen && e.sprachen.length) {
@@ -845,7 +882,7 @@
       }).join('') + '</div>';
     } else {
       spricht = '<div style="font-size:14px;color:#6B6168">' + esc(t('nicht_bekannt')) +
-        (e.src === 'g' ? ' · <a href="#/vorschlagen/g/' + encodeURIComponent(e.id) + '" style="font-weight:500;text-decoration:none">' + esc(t('ergaenzen')) + '</a>' : '') + '</div>';
+        (e.src === 'g' || e.src === 'osm' ? ' · <a href="#/vorschlagen/' + e.src + '/' + encodeURIComponent(e.id) + '" style="font-weight:500;text-decoration:none">' + esc(t('ergaenzen')) + '</a>' : '') + '</div>';
     }
 
     var zeilen = '';
@@ -856,6 +893,7 @@
       zeilen += '<div class="box-row"><span class="k">' + esc(t('heute')) + '</span><span class="v ' + kl + '">' + esc(heute) + '</span></div>';
     }
     if (e.kassen) zeilen += '<div class="box-row"><span class="k">' + esc(t('f_kassen')) + '</span><span class="v">' + esc(e.kassen.map(kasseName).join(', ')) + '</span></div>';
+    if (e.src === 'osm' && e.gemischt) zeilen += '<div class="box-row"><span class="k">' + esc(t('team')) + '</span><span class="v">' + esc(t('team_gemischt')) + '</span></div>';
     if (e.team !== null) zeilen += '<div class="box-row"><span class="k">' + esc(t('team')) + '</span><span class="v">' + esc(e.team ? t('team_frauen') : t('team_gemischt')) + '</span></div>';
     if (e.telefon) zeilen += '<div class="box-row"><span class="k">' + esc(t('telefon')) + '</span><span class="v" dir="ltr">' + esc(e.telefon) + '</span></div>';
     if (e.notiz) zeilen += '<div class="box-row"><span class="k">' + esc(t('notiz')) + '</span><span class="v" style="white-space:pre-line">' + esc(e.notiz) + '</span></div>';
@@ -863,8 +901,9 @@
 
     var fuss = eigen
       ? '<button type="button" class="btn-link" data-act="eigen-loeschen" data-id="' + esc(e.id) + '" style="color:#A1372E">' + esc(t('loeschen')) + '</button>'
-      : e.src === 'g'
-      ? esc(t('kennst')) + ' <a href="#/vorschlagen/g/' + encodeURIComponent(e.id) + '">' + esc(t('angaben_erg')) + '</a>'
+      : e.src === 'g' || e.src === 'osm'
+      ? esc(t('kennst')) + ' <a href="#/vorschlagen/' + e.src + '/' + encodeURIComponent(e.id) + '">' + esc(t('angaben_erg')) + '</a>' +
+        (e.src === 'osm' ? ' · <a href="#/melden/osm/' + encodeURIComponent(e.id) + '">' + esc(t('melden')) + '</a>' : '')
       : esc(t('falsch')) + ' <a href="#/melden/' + e.src + '/' + encodeURIComponent(e.id) + '">' + esc(t('melden')) + '</a>';
 
     return '<div class="screen">' +
@@ -969,6 +1008,7 @@
       (NATIV ? '<button type="button" class="link-row" data-act="upd-check"><span>' + esc(t('upd_suchen')) + '</span>' + IC.right() + '</button>' : '') +
       '</div>' +
       '<div class="foot" style="margin-top:18px;line-height:19px">' + esc(t('about')) + '</div>' +
+      '<div class="foot" style="margin-top:8px;font-size:12px">' + esc(t('osm_quelle')) + '</div>' +
       '</div>';
   }
 
@@ -1001,6 +1041,7 @@
       '<div class="head-t"><div class="t"><span>' + esc(t('vorschlagen')) + '</span></div><div class="s">' + esc(t('v_sub')) + '</div></div></div>' +
       '<form id="vform" class="form" novalidate>' +
       (v.id ? '<input type="hidden" name="gid" value="' + esc(v.id) + '">' : '') +
+      (v.osmLat != null ? '<input type="hidden" name="olat" value="' + esc(v.osmLat) + '"><input type="hidden" name="olng" value="' + esc(v.osmLng) + '">' : '') +
       '<label class="field"><span>' + esc(t('v_name')) + '</span><input name="name" required maxlength="120" value="' + esc(v.name || '') + '"></label>' +
       '<label class="field"><span>' + esc(t('bereich')) + '</span><select name="kategorie" id="vkat">' + KAT_ORDER.map(function (k) {
         return '<option value="' + k + '"' + (k === kat ? ' selected' : '') + '>' + esc(fachLabel(k, '')) + '</option>';
@@ -1041,6 +1082,9 @@
     var k = src + ':' + id;
     if (cache[k]) return Promise.resolve(cache[k]);
     if (favs[k]) return Promise.resolve(favs[k]);
+    if (src === 'osm') {
+      return ladeOsm().then(function (liste) { return liste.filter(function (x) { return x.id === id; })[0] || null; });
+    }
     if (src === 'own') {
       var o = eigenFinden(id);
       return Promise.resolve(o ? ausEigen(o) : null);
@@ -1113,10 +1157,10 @@
     } else if (r.name === 'ich') {
       app.innerHTML = seiteIch();
     } else if (r.name === 'vorschlagen') {
-      if (r.a === 'g' && r.b) {
-        eintragHolen('g', r.b).then(function (e) {
+      if ((r.a === 'g' || r.a === 'osm') && r.b) {
+        eintragHolen(r.a, r.b).then(function (e) {
           if (scrollen) { formSprachen = []; formKassen = []; }
-          app.innerHTML = seiteVorschlag(e ? { id: e.id, name: e.name, adresse: e.adresse.replace(/,?\s*\d{4}\s.*$/, ''), plz: e.plz, ort: e.ort, telefon: e.telefon } : null);
+          app.innerHTML = seiteVorschlag(e ? { id: r.a === 'g' ? e.id : '', name: e.name, kat: e.kat, fach: e.fach, adresse: e.strasse || e.adresse.replace(/,?\s*\d{4}\s.*$/, ''), plz: e.plz, ort: e.ort, telefon: e.telefon, osmLat: e.lat, osmLng: e.lng } : null);
         });
       } else {
         if (scrollen) { formSprachen = []; formKassen = []; }
@@ -1515,7 +1559,9 @@
         strasse: String(d.get('strasse') || '').trim(), plz: plz, ort: String(d.get('ort') || '').trim(),
         telefon: String(d.get('telefon') || '').trim(), sprachen: formSprachen.slice(), kassen: formKassen.slice(),
         nur_frauen_team: team === 'ja' ? true : team === 'nein' ? false : null,
-        google_place_id: gid || null, lat: g ? g.lat : null, lng: g ? g.lng : null,
+        google_place_id: gid || null,
+        lat: g ? g.lat : (d.get('olat') ? parseFloat(d.get('olat')) : null),
+        lng: g ? g.lng : (d.get('olng') ? parseFloat(d.get('olng')) : null),
         geprueft: false, quelle: 'vorschlag'
       };
       var btn = form.querySelector('button[type="submit"]');
@@ -1557,4 +1603,5 @@
   if (route().name === 'ergebnisse') { location.replace('#/'); }
   zeichnen(false);
   updatePruefen(false);
+  ladeOsm().then(function () { if (route().name === 'start') zeichnen(true); });
 })();

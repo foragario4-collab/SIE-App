@@ -16,7 +16,7 @@
   leer_text: 'Prueba otro filtro, un radio mayor o propón una consulta.',
   vorschlagen: 'Proponer una consulta',
   rest_google: 'Más resultados de Google', rest_unbekannt: 'Más resultados – idioma aún desconocido',
-  info_haken: 'La marca verde significa: verificado por nosotras. Los resultados “de Google” aún no están confirmados.',
+  info_haken: "La marca verde significa: verificado por nosotras. «Mujer según el nombre» significa que por el nombre reconocimos que aquí trabaja una mujer – aún sin confirmar.",
   zurueck: 'Atrás', merken: 'Guardar', nicht_merken: 'Quitar de guardados',
   nf_titel: 'Entrada no encontrada', nf_text: 'Quizá fue eliminada.',
   beispiel_eintrag: 'Entrada de ejemplo', tag_beispiel: 'Ejemplo', tag_google: 'de Google', google_nb: 'de Google · aún sin confirmar',
@@ -118,5 +118,8 @@
   upd_fertig: "Confirma ahora la instalación.",
   upd_suchen: "Buscar actualizaciones",
   upd_aktuell: "Tienes la versión más reciente.",
-  version: "Versión"
+  version: "Versión",
+  tag_name_frau: "Mujer según el nombre",
+  osm_nb: "de OpenStreetMap · mujer según el nombre, aún sin confirmar",
+  osm_quelle: "Datos del mapa: © colaboradores de OpenStreetMap"
 };

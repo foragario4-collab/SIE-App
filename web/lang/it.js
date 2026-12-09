@@ -16,7 +16,7 @@
   leer_text: 'Prova un altro filtro, un raggio più ampio o proponi uno studio.',
   vorschlagen: 'Proponi uno studio',
   rest_google: 'Altri risultati da Google', rest_unbekannt: 'Altri risultati – lingua ancora sconosciuta',
-  info_haken: 'La spunta verde significa: verificato da noi. I risultati “da Google” non sono ancora confermati.',
+  info_haken: "La spunta verde significa: verificato da noi. “Donna dal nome” significa che dal nome abbiamo capito che qui lavora una donna – non ancora confermato.",
   zurueck: 'Indietro', merken: 'Salva', nicht_merken: 'Rimuovi dai salvati',
   nf_titel: 'Voce non trovata', nf_text: 'Forse è stata rimossa.',
   beispiel_eintrag: 'Voce di esempio', tag_beispiel: 'Esempio', tag_google: 'da Google', google_nb: 'da Google · non ancora confermato',
@@ -118,5 +118,8 @@
   upd_fertig: "Ora conferma l’installazione.",
   upd_suchen: "Cerca aggiornamenti",
   upd_aktuell: "Hai l’ultima versione.",
-  version: "Versione"
+  version: "Versione",
+  tag_name_frau: "Donna dal nome",
+  osm_nb: "da OpenStreetMap · donna dal nome, non ancora confermato",
+  osm_quelle: "Dati mappa: © contributori di OpenStreetMap"
 };

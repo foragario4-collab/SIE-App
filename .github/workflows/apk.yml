@@ -32,6 +32,9 @@ jobs:
           mkdir -p android/app/src/main/assets/www
           cp -r web/. android/app/src/main/assets/www/
 
+      - name: Praxen aus OpenStreetMap holen (nur Frauen laut Name)
+        run: node scripts/osm-import.js android/app/src/main/assets/www/data/praxen.json
+
       - name: Schlüssel aus den Secrets einsetzen
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

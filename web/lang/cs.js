@@ -16,7 +16,7 @@
   leer_text: 'Zkus jiný filtr, větší okruh nebo navrhni ordinaci.',
   vorschlagen: 'Navrhnout ordinaci',
   rest_google: 'Další výsledky z Google', rest_unbekannt: 'Další výsledky – jazyk zatím neznámý',
-  info_haken: 'Zelená fajfka znamená: ověřeno námi. Výsledky „z Google“ zatím nejsou potvrzené.',
+  info_haken: "Zelená fajfka znamená: ověřeno námi. „Žena podle jména“ znamená, že podle jména jsme poznali, že tu pracuje žena – zatím nepotvrzeno.",
   zurueck: 'Zpět', merken: 'Uložit', nicht_merken: 'Odebrat z uložených',
   nf_titel: 'Záznam nenalezen', nf_text: 'Možná byl odstraněn.',
   beispiel_eintrag: 'Ukázkový záznam', tag_beispiel: 'Ukázka', tag_google: 'z Google', google_nb: 'z Google · zatím nepotvrzeno',
@@ -118,5 +118,8 @@
   upd_fertig: "Teď potvrď instalaci.",
   upd_suchen: "Hledat aktualizace",
   upd_aktuell: "Máš nejnovější verzi.",
-  version: "Verze"
+  version: "Verze",
+  tag_name_frau: "Žena podle jména",
+  osm_nb: "z OpenStreetMap · žena podle jména, zatím nepotvrzeno",
+  osm_quelle: "Mapová data: © přispěvatelé OpenStreetMap"
 };

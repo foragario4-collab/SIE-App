@@ -16,7 +16,7 @@
   leer_text: 'Fîlterek din an dûrahiyek mezintir biceribîne, an muayenexaneyekê pêşniyar bike.',
   vorschlagen: 'Muayenexaneyekê pêşniyar bike',
   rest_google: 'Encamên din ji Google', rest_unbekannt: 'Encamên din – ziman hîn nayê zanîn',
-  info_haken: 'Nîşana kesk tê wateya: me kontrol kir. Encamên “ji Google” hîn nehatine piştrastkirin.',
+  info_haken: "Nîşana kesk: me kontrol kir. “Li gorî navê jin”: me ji navê fêm kir ku li vir jinek dixebite – hîn nehatiye piştrastkirin.",
   zurueck: 'Paş', merken: 'Tomar bike', nicht_merken: 'Ji tomaran rake',
   nf_titel: 'Tomar nehat dîtin', nf_text: 'Dibe ku hatibe rakirin.',
   beispiel_eintrag: 'Tomara mînak', tag_beispiel: 'Mînak', tag_google: 'ji Google', google_nb: 'ji Google · hîn nehatiye piştrastkirin',
@@ -118,5 +118,8 @@
   upd_fertig: "Niha sazkirinê piştrast bike.",
   upd_suchen: "Li nûkirinan bigere",
   upd_aktuell: "Guhertoya herî nû li cem te ye.",
-  version: "Guherto"
+  version: "Guherto",
+  tag_name_frau: "Li gorî navê jin",
+  osm_nb: "ji OpenStreetMap · li gorî navê jin, hîn nehatiye piştrastkirin",
+  osm_quelle: "Daneyên nexşeyê: © beşdarên OpenStreetMap"
 };

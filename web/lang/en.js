@@ -16,7 +16,7 @@
   leer_text: 'Try a different filter, a larger area, or suggest a practice.',
   vorschlagen: 'Suggest a practice',
   rest_google: 'More results from Google', rest_unbekannt: 'More results – language not known yet',
-  info_haken: 'The green tick means: checked by us. Results “from Google” are not confirmed yet.',
+  info_haken: "The green tick means: checked by us. “Woman by name” means we recognised from the name that a woman works here – not confirmed yet.",
   zurueck: 'Back', merken: 'Save', nicht_merken: 'Remove from saved',
   nf_titel: 'Entry not found', nf_text: 'It may have been removed.',
   beispiel_eintrag: 'Example entry', tag_beispiel: 'Example', tag_google: 'from Google', google_nb: 'from Google · not confirmed yet',
@@ -118,5 +118,8 @@
   upd_fertig: "Please confirm the installation now.",
   upd_suchen: "Check for updates",
   upd_aktuell: "You have the latest version.",
-  version: "Version"
+  version: "Version",
+  tag_name_frau: "Woman by name",
+  osm_nb: "from OpenStreetMap · woman by name, not confirmed yet",
+  osm_quelle: "Map data: © OpenStreetMap contributors"
 };

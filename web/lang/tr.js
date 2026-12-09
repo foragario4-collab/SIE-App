@@ -16,7 +16,7 @@
   leer_text: 'Başka bir filtre veya daha geniş bir çevre dene ya da bir muayenehane öner.',
   vorschlagen: 'Muayenehane öner',
   rest_google: 'Google’dan diğer sonuçlar', rest_unbekannt: 'Diğer sonuçlar – dili henüz bilinmiyor',
-  info_haken: 'Yeşil tik: bizim tarafımızdan kontrol edildi. “Google’dan” gelen kayıtlar henüz onaylanmadı.',
+  info_haken: "Yeşil tik: bizim tarafımızdan kontrol edildi. “İsme göre kadın”: burada bir kadının çalıştığını isimden anladık – henüz onaylanmadı.",
   zurueck: 'Geri', merken: 'Kaydet', nicht_merken: 'Kayıttan çıkar',
   nf_titel: 'Kayıt bulunamadı', nf_text: 'Kaldırılmış olabilir.',
   beispiel_eintrag: 'Örnek kayıt', tag_beispiel: 'Örnek', tag_google: 'Google’dan', google_nb: 'Google’dan · henüz onaylanmadı',
@@ -118,5 +118,8 @@
   upd_fertig: "Lütfen şimdi yüklemeyi onayla.",
   upd_suchen: "Güncellemeleri kontrol et",
   upd_aktuell: "En yeni sürüme sahipsin.",
-  version: "Sürüm"
+  version: "Sürüm",
+  tag_name_frau: "İsme göre kadın",
+  osm_nb: "OpenStreetMap’ten · isme göre kadın, henüz onaylanmadı",
+  osm_quelle: "Harita verileri: © OpenStreetMap katkıda bulunanlar"
 };

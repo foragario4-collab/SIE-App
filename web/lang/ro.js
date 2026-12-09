@@ -16,7 +16,7 @@
   leer_text: 'Încearcă alt filtru, o rază mai mare sau propune un cabinet.',
   vorschlagen: 'Propune un cabinet',
   rest_google: 'Mai multe rezultate de la Google', rest_unbekannt: 'Mai multe rezultate – limbă încă necunoscută',
-  info_haken: 'Bifa verde înseamnă: verificat de noi. Rezultatele „de la Google” nu sunt încă confirmate.',
+  info_haken: "Bifa verde înseamnă: verificat de noi. „Femeie după nume” înseamnă că am recunoscut după nume că aici lucrează o femeie – încă neconfirmat.",
   zurueck: 'Înapoi', merken: 'Salvează', nicht_merken: 'Elimină din salvate',
   nf_titel: 'Înregistrarea nu a fost găsită', nf_text: 'Poate a fost ștearsă.',
   beispiel_eintrag: 'Înregistrare exemplu', tag_beispiel: 'Exemplu', tag_google: 'de la Google', google_nb: 'de la Google · încă neconfirmat',
@@ -118,5 +118,8 @@
   upd_fertig: "Confirmă acum instalarea.",
   upd_suchen: "Caută actualizări",
   upd_aktuell: "Ai cea mai nouă versiune.",
-  version: "Versiune"
+  version: "Versiune",
+  tag_name_frau: "Femeie după nume",
+  osm_nb: "din OpenStreetMap · femeie după nume, încă neconfirmat",
+  osm_quelle: "Date hartă: © contribuitorii OpenStreetMap"
 };

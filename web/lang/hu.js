@@ -16,7 +16,7 @@
   leer_text: 'Próbálj más szűrőt, nagyobb távolságot, vagy javasolj egy rendelőt.',
   vorschlagen: 'Rendelő javaslása',
   rest_google: 'További találatok a Google-tól', rest_unbekannt: 'További találatok – a nyelv még ismeretlen',
-  info_haken: 'A zöld pipa jelentése: általunk ellenőrizve. A „Google-tól” származó találatok még nincsenek megerősítve.',
+  info_haken: "A zöld pipa jelentése: általunk ellenőrizve. „Név alapján nő”: a névből ismertük fel, hogy itt nő dolgozik – még nincs megerősítve.",
   zurueck: 'Vissza', merken: 'Mentés', nicht_merken: 'Törlés a mentettek közül',
   nf_titel: 'A bejegyzés nem található', nf_text: 'Lehet, hogy eltávolították.',
   beispiel_eintrag: 'Minta bejegyzés', tag_beispiel: 'Minta', tag_google: 'Google-tól', google_nb: 'Google-tól · még nincs megerősítve',
@@ -118,5 +118,8 @@
   upd_fertig: "Most erősítsd meg a telepítést.",
   upd_suchen: "Frissítések keresése",
   upd_aktuell: "A legújabb verzió van meg.",
-  version: "Verzió"
+  version: "Verzió",
+  tag_name_frau: "Név alapján nő",
+  osm_nb: "OpenStreetMapből · név alapján nő, még nincs megerősítve",
+  osm_quelle: "Térképadatok: © OpenStreetMap közreműködők"
 };

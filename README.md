@@ -19,6 +19,12 @@ Ohne Schlüssel läuft die App im **Beispiel-Modus** mit drei klar markierten Be
 
 ---
 
+## Woher kommen die Praxen?
+
+- **OpenStreetMap** (gratis, ohne Schlüssel): Bei jedem Build holt `scripts/osm-import.js` alle Praxen in Österreich und behält nur jene, die **laut Name** von einer Frau geführt werden (z. B. „Dr.in“, „Ärztin“, weiblicher Vorname). In der App sind sie mit „Frau laut Name“ markiert. Die Statistik steht im Actions-Lauf als Hinweis.
+- **Eigene Datenbank** (Supabase): geprüfte Einträge mit grünem Häkchen.
+- **Ärztekammer**: Sobald die Datei da ist, kommt ein eigener Import dazu.
+
 ## 1. Auf GitHub hochladen → APK bekommen
 
 1. Neues Repository anlegen (z. B. `SIE-App`).

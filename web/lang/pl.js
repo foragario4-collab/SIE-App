@@ -16,7 +16,7 @@
   leer_text: 'Spróbuj innego filtra, większego promienia albo zaproponuj gabinet.',
   vorschlagen: 'Zaproponuj gabinet',
   rest_google: 'Więcej wyników z Google', rest_unbekannt: 'Więcej wyników – język jeszcze nieznany',
-  info_haken: 'Zielony znaczek oznacza: sprawdzone przez nas. Wyniki „z Google” nie są jeszcze potwierdzone.',
+  info_haken: "Zielony znaczek oznacza: sprawdzone przez nas. „Kobieta wg imienia” oznacza, że po imieniu rozpoznaliśmy, że pracuje tu kobieta – jeszcze niepotwierdzone.",
   zurueck: 'Wstecz', merken: 'Zapisz', nicht_merken: 'Usuń z zapisanych',
   nf_titel: 'Nie znaleziono wpisu', nf_text: 'Być może został usunięty.',
   beispiel_eintrag: 'Wpis przykładowy', tag_beispiel: 'Przykład', tag_google: 'z Google', google_nb: 'z Google · jeszcze niepotwierdzone',
@@ -118,5 +118,8 @@
   upd_fertig: "Teraz potwierdź instalację.",
   upd_suchen: "Sprawdź aktualizacje",
   upd_aktuell: "Masz najnowszą wersję.",
-  version: "Wersja"
+  version: "Wersja",
+  tag_name_frau: "Kobieta wg imienia",
+  osm_nb: "z OpenStreetMap · kobieta wg imienia, jeszcze niepotwierdzone",
+  osm_quelle: "Dane mapy: © współtwórcy OpenStreetMap"
 };

@@ -16,7 +16,7 @@
   leer_text: 'جرّبي فلتراً آخر أو مسافة أكبر، أو اقترحي عيادة.',
   vorschlagen: 'اقتراح عيادة',
   rest_google: 'نتائج أخرى من Google', rest_unbekannt: 'نتائج أخرى – اللغة غير معروفة بعد',
-  info_haken: 'العلامة الخضراء تعني: تحققنا منها. النتائج «من Google» غير مؤكدة بعد.',
+  info_haken: "العلامة الخضراء تعني: تحققنا منها. «امرأة حسب الاسم» تعني أننا عرفنا من الاسم أن امرأة تعمل هنا – غير مؤكد بعد.",
   zurueck: 'رجوع', merken: 'حفظ', nicht_merken: 'إزالة من المحفوظة',
   nf_titel: 'لم يتم العثور على الإدخال', nf_text: 'ربما تمت إزالته.',
   beispiel_eintrag: 'إدخال تجريبي', tag_beispiel: 'تجريبي', tag_google: 'من Google', google_nb: 'من Google · غير مؤكد بعد',
@@ -118,5 +118,8 @@
   upd_fertig: "يرجى تأكيد التثبيت الآن.",
   upd_suchen: "البحث عن تحديثات",
   upd_aktuell: "لديك أحدث إصدار.",
-  version: "الإصدار"
+  version: "الإصدار",
+  tag_name_frau: "امرأة حسب الاسم",
+  osm_nb: "من OpenStreetMap · امرأة حسب الاسم، غير مؤكد بعد",
+  osm_quelle: "بيانات الخريطة: © مساهمو OpenStreetMap"
 };

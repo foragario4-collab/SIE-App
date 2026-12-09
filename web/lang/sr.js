@@ -16,7 +16,7 @@
   leer_text: 'Probaj drugi filter, veći krug ili predloži ordinaciju.',
   vorschlagen: 'Predloži ordinaciju',
   rest_google: 'Još rezultata s Googlea', rest_unbekannt: 'Još rezultata – jezik još nepoznat',
-  info_haken: 'Zelena kvačica znači: proverili smo. Unosi „s Googlea“ još nisu potvrđeni.',
+  info_haken: "Zelena kvačica znači: proverili smo. „Žena prema imenu“ znači da smo po imenu prepoznali da ovde radi žena – još nije potvrđeno.",
   zurueck: 'Nazad', merken: 'Sačuvaj', nicht_merken: 'Ukloni iz sačuvanog',
   nf_titel: 'Unos nije pronađen', nf_text: 'Možda je uklonjen.',
   beispiel_eintrag: 'Primer unosa', tag_beispiel: 'Primer', tag_google: 's Googlea', google_nb: 's Googlea · još nije potvrđeno',
@@ -118,5 +118,8 @@
   upd_fertig: "Sada potvrdi instalaciju.",
   upd_suchen: "Proveri ažuriranja",
   upd_aktuell: "Imaš najnoviju verziju.",
-  version: "Verzija"
+  version: "Verzija",
+  tag_name_frau: "Žena prema imenu",
+  osm_nb: "iz OpenStreetMapa · žena prema imenu, još nije potvrđeno",
+  osm_quelle: "Podaci mape: © OpenStreetMap saradnici"
 };

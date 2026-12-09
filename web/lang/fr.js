@@ -16,7 +16,7 @@
   leer_text: 'Essaie un autre filtre, un rayon plus grand ou propose un cabinet.',
   vorschlagen: 'Proposer un cabinet',
   rest_google: 'Autres résultats de Google', rest_unbekannt: 'Autres résultats – langue encore inconnue',
-  info_haken: 'La coche verte signifie : vérifié par nous. Les résultats « de Google » ne sont pas encore confirmés.',
+  info_haken: "La coche verte signifie : vérifié par nous. « Femme d’après le nom » : nous avons reconnu au nom qu’une femme travaille ici – pas encore confirmé.",
   zurueck: 'Retour', merken: 'Enregistrer', nicht_merken: 'Retirer des favoris',
   nf_titel: 'Entrée introuvable', nf_text: 'Elle a peut-être été supprimée.',
   beispiel_eintrag: 'Entrée exemple', tag_beispiel: 'Exemple', tag_google: 'de Google', google_nb: 'de Google · pas encore confirmé',
@@ -118,5 +118,8 @@
   upd_fertig: "Confirme maintenant l’installation.",
   upd_suchen: "Rechercher des mises à jour",
   upd_aktuell: "Tu as la dernière version.",
-  version: "Version"
+  version: "Version",
+  tag_name_frau: "Femme d’après le nom",
+  osm_nb: "d’OpenStreetMap · femme d’après le nom, pas encore confirmé",
+  osm_quelle: "Données cartographiques : © contributeurs OpenStreetMap"
 };

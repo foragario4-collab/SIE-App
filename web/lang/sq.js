@@ -16,7 +16,7 @@
   leer_text: 'Provo një filtër tjetër, një distancë më të madhe ose propozo një praktikë.',
   vorschlagen: 'Propozo një praktikë',
   rest_google: 'Më shumë rezultate nga Google', rest_unbekannt: 'Më shumë rezultate – gjuha ende e panjohur',
-  info_haken: 'Shenja jeshile do të thotë: e kontrolluar nga ne. Rezultatet “nga Google” ende nuk janë konfirmuar.',
+  info_haken: "Shenja jeshile do të thotë: e kontrolluar nga ne. “Grua sipas emrit” do të thotë se nga emri kuptuam që këtu punon një grua – ende e pakonfirmuar.",
   zurueck: 'Mbrapa', merken: 'Ruaj', nicht_merken: 'Hiq nga të ruajtura',
   nf_titel: 'Regjistrimi nuk u gjet', nf_text: 'Ndoshta është hequr.',
   beispiel_eintrag: 'Regjistrim shembull', tag_beispiel: 'Shembull', tag_google: 'nga Google', google_nb: 'nga Google · ende i pakonfirmuar',
@@ -118,5 +118,8 @@
   upd_fertig: "Konfirmo tani instalimin.",
   upd_suchen: "Kërko përditësime",
   upd_aktuell: "Ke versionin më të ri.",
-  version: "Versioni"
+  version: "Versioni",
+  tag_name_frau: "Grua sipas emrit",
+  osm_nb: "nga OpenStreetMap · grua sipas emrit, ende e pakonfirmuar",
+  osm_quelle: "Të dhënat e hartës: © kontribuuesit e OpenStreetMap"
 };

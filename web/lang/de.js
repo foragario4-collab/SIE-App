@@ -16,7 +16,7 @@
   leer_text: 'Probier einen anderen Filter, einen größeren Umkreis oder schlag eine Praxis vor.',
   vorschlagen: 'Praxis vorschlagen',
   rest_google: 'Weitere Treffer von Google', rest_unbekannt: 'Weitere Treffer – Sprache noch unbekannt',
-  info_haken: 'Das grüne Häkchen heißt: von uns geprüft. Einträge „von Google“ sind noch nicht bestätigt.',
+  info_haken: "Das grüne Häkchen heißt: von uns geprüft. Bei „Frau laut Name“ haben wir am Namen erkannt, dass hier eine Frau arbeitet – das ist noch nicht bestätigt.",
   zurueck: 'Zurück', merken: 'Merken', nicht_merken: 'Nicht mehr merken',
   nf_titel: 'Eintrag nicht gefunden', nf_text: 'Vielleicht wurde er entfernt.',
   beispiel_eintrag: 'Beispiel-Eintrag', tag_beispiel: 'Beispiel', tag_google: 'von Google', google_nb: 'von Google · noch nicht bestätigt',
@@ -118,5 +118,8 @@
   upd_fertig: "Bitte bestätige jetzt die Installation.",
   upd_suchen: "Nach Updates suchen",
   upd_aktuell: "Du hast die neueste Version.",
-  version: "Version"
+  version: "Version",
+  tag_name_frau: "Frau laut Name",
+  osm_nb: "aus OpenStreetMap · Frau laut Name, noch nicht bestätigt",
+  osm_quelle: "Kartendaten: © OpenStreetMap-Mitwirkende"
 };

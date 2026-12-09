@@ -16,7 +16,7 @@
   leer_text: 'Skús iný filter, väčší okruh alebo navrhni ambulanciu.',
   vorschlagen: 'Navrhnúť ambulanciu',
   rest_google: 'Ďalšie výsledky z Google', rest_unbekannt: 'Ďalšie výsledky – jazyk zatiaľ neznámy',
-  info_haken: 'Zelená fajka znamená: overené nami. Výsledky „z Google“ ešte nie sú potvrdené.',
+  info_haken: "Zelená fajka znamená: overené nami. „Žena podľa mena“ znamená, že podľa mena sme rozpoznali, že tu pracuje žena – ešte nepotvrdené.",
   zurueck: 'Späť', merken: 'Uložiť', nicht_merken: 'Odstrániť z uložených',
   nf_titel: 'Záznam sa nenašiel', nf_text: 'Možno bol odstránený.',
   beispiel_eintrag: 'Ukážkový záznam', tag_beispiel: 'Ukážka', tag_google: 'z Google', google_nb: 'z Google · ešte nepotvrdené',
@@ -118,5 +118,8 @@
   upd_fertig: "Teraz potvrď inštaláciu.",
   upd_suchen: "Hľadať aktualizácie",
   upd_aktuell: "Máš najnovšiu verziu.",
-  version: "Verzia"
+  version: "Verzia",
+  tag_name_frau: "Žena podľa mena",
+  osm_nb: "z OpenStreetMap · žena podľa mena, ešte nepotvrdené",
+  osm_quelle: "Mapové údaje: © prispievatelia OpenStreetMap"
 };
