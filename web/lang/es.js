@@ -70,7 +70,7 @@
   L_therapie_hebamme: 'Matronas', K_therapie_hebamme: 'Matrona',
   L_therapie_ergo: 'Terapeutas ocupacionales', K_therapie_ergo: 'Terapia ocupacional',
   L_therapie_logo: 'Logopedas', K_therapie_logo: 'Logopedia',
-  L_dienst_all: 'Profesionales de servicios', K_dienst_all: 'Servicio',
+  L_dienst_all: 'Servicios', K_dienst_all: 'Servicio',
   L_dienst_friseur: 'Peluqueras', K_dienst_friseur: 'Peluquera',
   L_dienst_kosmetik: 'Esteticistas', K_dienst_kosmetik: 'Estética',
   L_dienst_fahrschule: 'Profesoras de autoescuela', K_dienst_fahrschule: 'Autoescuela',

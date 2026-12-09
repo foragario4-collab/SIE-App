@@ -20,17 +20,18 @@
   // ───────────────────────── Sprachen der App ─────────────────────────
   var TEXTE = window.SIE_LANG || {};
   var DE = TEXTE.de || {};
-  var APP_SPRACHEN = ['de', 'en', 'tr', 'bs', 'ar', 'sq', 'fr', 'it', 'ku', 'fa', 'pl', 'ro', 'ru', 'sk', 'es', 'cs', 'hu']
+  // Rechts-nach-links-Sprachen (Arabisch, Persisch) stehen bewusst am Ende der Liste
+  var APP_SPRACHEN = ['de', 'en', 'tr', 'bs', 'hr', 'sr', 'sq', 'fr', 'it', 'ku', 'pl', 'ro', 'ru', 'sk', 'cs', 'hu', 'es', 'ar', 'fa']
     .filter(function (c) { return !!TEXTE[c]; });
   // App-Sprache → gesprochene Sprache (so wie sie in der Datenbank steht)
   var APP_ZU_SPRACHE = {
-    de: 'Deutsch', en: 'Englisch', tr: 'Türkisch', bs: 'BKS', ar: 'Arabisch', sq: 'Albanisch', fr: 'Französisch',
+    de: 'Deutsch', en: 'Englisch', tr: 'Türkisch', bs: 'Bosnisch', hr: 'Kroatisch', sr: 'Serbisch', ar: 'Arabisch', sq: 'Albanisch', fr: 'Französisch',
     it: 'Italienisch', ku: 'Kurdisch', fa: 'Persisch', pl: 'Polnisch', ro: 'Rumänisch', ru: 'Russisch',
     sk: 'Slowakisch', es: 'Spanisch', cs: 'Tschechisch', hu: 'Ungarisch'
   };
   // Eigenname jeder gesprochenen Sprache (für alle App-Sprachen außer Deutsch)
   var EIGENNAME = {
-    'Türkisch': 'Türkçe', 'Deutsch': 'Deutsch', 'BKS': 'BKS', 'Arabisch': 'العربية', 'Englisch': 'English',
+    'Türkisch': 'Türkçe', 'Deutsch': 'Deutsch', 'Bosnisch': 'Bosanski', 'Kroatisch': 'Hrvatski', 'Serbisch': 'Srpski', 'Arabisch': 'العربية', 'Englisch': 'English',
     'Albanisch': 'Shqip', 'Französisch': 'Français', 'Italienisch': 'Italiano', 'Kurdisch': 'Kurdî', 'Persisch': 'فارسی',
     'Polnisch': 'Polski', 'Rumänisch': 'Română', 'Russisch': 'Русский', 'Slowakisch': 'Slovenčina', 'Spanisch': 'Español',
     'Tschechisch': 'Čeština', 'Ungarisch': 'Magyar'
@@ -83,13 +84,13 @@
   };
 
   // ───────────────────────── Stammdaten ─────────────────────────
-  var SPRACHEN_TOP = ['Türkisch', 'Deutsch', 'BKS', 'Arabisch', 'Englisch'];
+  var SPRACHEN_TOP = ['Türkisch', 'Deutsch', 'Bosnisch', 'Kroatisch', 'Serbisch', 'Arabisch', 'Englisch'];
   var SPRACHEN_MEHR = ['Albanisch', 'Französisch', 'Italienisch', 'Kurdisch', 'Persisch', 'Polnisch', 'Rumänisch', 'Russisch', 'Slowakisch', 'Spanisch', 'Tschechisch', 'Ungarisch'];
   var SPRACHEN = SPRACHEN_TOP.concat(SPRACHEN_MEHR);
   // Wörter, die in der Suche eine Sprache bedeuten
   var SPRACH_WOERTER = {
     'türkisch': 'Türkisch', 'türkçe': 'Türkisch', 'turkish': 'Türkisch', 'deutsch': 'Deutsch', 'german': 'Deutsch',
-    'bks': 'BKS', 'bosnisch': 'BKS', 'kroatisch': 'BKS', 'serbisch': 'BKS', 'bosanski': 'BKS', 'hrvatski': 'BKS', 'srpski': 'BKS',
+    'bosnisch': 'Bosnisch', 'bosanski': 'Bosnisch', 'kroatisch': 'Kroatisch', 'hrvatski': 'Kroatisch', 'serbisch': 'Serbisch', 'srpski': 'Serbisch', 'српски': 'Serbisch',
     'arabisch': 'Arabisch', 'arabic': 'Arabisch', 'عربي': 'Arabisch', 'englisch': 'Englisch', 'english': 'Englisch',
     'albanisch': 'Albanisch', 'shqip': 'Albanisch', 'französisch': 'Französisch', 'français': 'Französisch',
     'italienisch': 'Italienisch', 'italiano': 'Italienisch', 'kurdisch': 'Kurdisch', 'kurdî': 'Kurdisch',
@@ -203,7 +204,7 @@
   // Beispiel-Einträge (nur wenn noch keine Schlüssel eingetragen sind)
   var BEISPIELE = [
     { id: '1', name: 'Beispiel-Praxis A', kategorie: 'aerztin', fachrichtung: 'frauen', strasse: 'Musterstraße 1', plz: '1100', ort: 'Wien', lat: 48.1760, lng: 16.3790, telefon: '', sprachen: ['Türkisch', 'Deutsch'], kassen: ['ÖGK', 'BVAEB', 'SVS'], nur_frauen_team: true, oeffnungszeiten: { mo: '08:00-14:00', di: '08:00-14:00', mi: '08:00-14:00', do: '12:00-18:00', fr: '08:00-12:00' }, geprueft: true },
-    { id: '2', name: 'Beispiel-Praxis B', kategorie: 'aerztin', fachrichtung: 'allgemein', strasse: 'Musterstraße 2', plz: '1160', ort: 'Wien', lat: 48.2120, lng: 16.3080, telefon: '', sprachen: ['BKS', 'Deutsch', 'Englisch'], kassen: ['ÖGK'], nur_frauen_team: false, oeffnungszeiten: { mo: '07:30-12:00', di: '07:30-12:00, 15:00-18:00', mi: '07:30-12:00', do: '07:30-12:00', fr: '07:30-11:00' }, geprueft: true },
+    { id: '2', name: 'Beispiel-Praxis B', kategorie: 'aerztin', fachrichtung: 'allgemein', strasse: 'Musterstraße 2', plz: '1160', ort: 'Wien', lat: 48.2120, lng: 16.3080, telefon: '', sprachen: ['Bosnisch', 'Serbisch', 'Deutsch', 'Englisch'], kassen: ['ÖGK'], nur_frauen_team: false, oeffnungszeiten: { mo: '07:30-12:00', di: '07:30-12:00, 15:00-18:00', mi: '07:30-12:00', do: '07:30-12:00', fr: '07:30-11:00' }, geprueft: true },
     { id: '3', name: 'Beispiel-Praxis C', kategorie: 'zahn', fachrichtung: '', strasse: 'Musterstraße 3', plz: '1030', ort: 'Wien', lat: 48.1980, lng: 16.3950, telefon: '', sprachen: ['Arabisch', 'Deutsch'], kassen: ['Wahlärztin'], nur_frauen_team: true, oeffnungszeiten: { mo: '09:00-17:00', mi: '09:00-17:00', fr: '09:00-13:00' }, geprueft: true },
     { id: '4', name: 'Beispiel-Praxis D', kategorie: 'aerztin', fachrichtung: 'frauen', strasse: 'Musterstraße 4', plz: '1020', ort: 'Wien', lat: 48.2170, lng: 16.3950, telefon: '', sprachen: ['Deutsch', 'Türkisch', 'Englisch', 'Persisch'], kassen: ['ÖGK', 'SVS'], nur_frauen_team: true, oeffnungszeiten: { mo: '13:00-19:00', di: '08:00-13:00', mi: '13:00-19:00', do: '08:00-13:00' }, geprueft: true }
   ];
@@ -222,7 +223,7 @@
     ort: gespeichert.ort || { name: 'Wien', lat: 48.2082, lng: 16.3738 },
     nurGeprueft: !!gespeichert.nurGeprueft,
     mitGoogle: gespeichert.mitGoogle !== false,
-    sprachen: Array.isArray(gespeichert.sprachen) ? gespeichert.sprachen.filter(function (s) { return SPRACHEN.indexOf(s) !== -1; }) : [],
+    sprachen: Array.isArray(gespeichert.sprachen) ? sprachenNorm(gespeichert.sprachen).filter(function (s) { return SPRACHEN.indexOf(s) !== -1; }) : [],
     kat: null, fach: '', q: '',
     kassen: [], offen: false, bezirk: '', radius: 25, sort: 'naehe',
     alle: [], main: [], rest: [],
@@ -352,6 +353,16 @@
   }
 
   // ───────────────────────── Einträge vereinheitlichen ─────────────────────────
+  // Alte Einträge mit "BKS" gelten für Bosnisch, Kroatisch und Serbisch
+  function sprachenNorm(arr) {
+    if (!Array.isArray(arr)) return null;
+    var out = [];
+    arr.forEach(function (x) {
+      (x === 'BKS' ? ['Bosnisch', 'Kroatisch', 'Serbisch'] : [x]).forEach(function (y) { if (out.indexOf(y) === -1) out.push(y); });
+    });
+    return out;
+  }
+
   function ausDb(r, demo) {
     var hz = heuteDb(r.oeffnungszeiten);
     var e = {
@@ -360,7 +371,7 @@
       strasse: r.strasse || '', plz: r.plz || '', ort: r.ort || '',
       lat: typeof r.lat === 'number' ? r.lat : null, lng: typeof r.lng === 'number' ? r.lng : null,
       telefon: r.telefon || '', website: r.website || '',
-      sprachen: Array.isArray(r.sprachen) ? r.sprachen : null,
+      sprachen: sprachenNorm(r.sprachen),
       kassen: Array.isArray(r.kassen) && r.kassen.length ? r.kassen : null,
       team: typeof r.nur_frauen_team === 'boolean' ? r.nur_frauen_team : null,
       hz: hz, offenJetzt: hz ? hz.offen : null,
@@ -400,7 +411,7 @@
     var e = {
       src: 'own', id: String(o.id), name: o.name || '', kat: KAT[o.kat] ? o.kat : '', fach: o.fach || '',
       strasse: o.strasse || '', plz: o.plz || '', ort: o.ort || '', lat: null, lng: null,
-      telefon: o.telefon || '', website: '', sprachen: Array.isArray(o.sprachen) && o.sprachen.length ? o.sprachen : null,
+      telefon: o.telefon || '', website: '', sprachen: Array.isArray(o.sprachen) && o.sprachen.length ? sprachenNorm(o.sprachen) : null,
       kassen: null, team: null, hz: null, offenJetzt: null, geprueft: false, demo: false, googleId: '', notiz: o.notiz || ''
     };
     e.adresse = [e.strasse, (e.plz + ' ' + e.ort).trim()].filter(Boolean).join(', ');
@@ -656,12 +667,12 @@
     var aktuell = S.lang || LANG;
     var liste = APP_SPRACHEN.map(function (c) {
       var on = c === aktuell;
-      return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-act="ui-lang" data-v="' + c + '" lang="' + c + '" dir="' + (TEXTE[c].dir || 'ltr') + '"><span>' + esc(TEXTE[c].name) + '</span>' + IC.tick() + '</button>';
+      return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-act="ui-lang" data-v="' + c + '" dir="ltr"><span lang="' + c + '" dir="auto">' + esc(TEXTE[c].name) + '</span>' + IC.tick() + '</button>';
     }).join('');
     return '<div class="screen">' +
       '<div class="start-head"><div class="brand">SIE</div>' +
       '<h1 class="hero">' + hero() + '</h1></div>' +
-      '<div class="section"><div class="label" style="display:flex;align-items:center;gap:6px">' + IC.globe() + 'Sprache · Language · Dil · Jezik · اللغة</div>' +
+      '<div class="section"><div class="label" style="display:flex;align-items:center;gap:6px">' + IC.globe() + 'Sprache · Language · Dil · Jezik</div>' +
       '<div class="box" style="margin:0;padding:0 16px">' + liste + '</div></div>' +
       '</div>';
   }
@@ -1119,7 +1130,7 @@
     var o = blatt.opts;
     var liste = o.optionen.map(function (op) {
       var on = blatt.wahl.indexOf(op.v) !== -1;
-      return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-act="opt" data-v="' + esc(op.v) + '" aria-pressed="' + on + '"' + (op.dir ? ' dir="' + op.dir + '"' : '') + '><span>' + esc(op.t) + '</span>' + IC.tick() + '</button>';
+      return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-act="opt" data-v="' + esc(op.v) + '" aria-pressed="' + on + '"><span' + (op.dir ? ' dir="auto"' : '') + '>' + esc(op.t) + '</span>' + IC.tick() + '</button>';
     }).join('');
     $('#sheet-root').innerHTML = '<div class="sheet-bg" data-act="blatt-zu"></div>' +
       '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(o.titel) + '"><div class="sheet-grip"></div>' +
@@ -1466,7 +1477,7 @@
   if (!S.lang) {
     // Vorschlag aus der Handy-Sprache, die Auswahl trifft aber die Nutzerin
     var hl = String(navigator.language || 'de').toLowerCase().slice(0, 2);
-    var vor = hl === 'hr' || hl === 'sr' ? 'bs' : hl;
+    var vor = hl;
     if (TEXTE[vor]) { LANG = vor; setzeSprache(vor); }
   }
   if (route().name === 'ergebnisse') { location.replace('#/'); }

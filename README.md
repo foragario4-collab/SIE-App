@@ -2,7 +2,7 @@
 
 App, mit der Frauen in ganz Österreich Ärztinnen, Therapeutinnen und Dienstleisterinnen finden – mit Filter nach Sprache, Kasse, Öffnungszeit und Bezirk.
 
-**17 App-Sprachen:** Deutsch, English, Türkçe, Bosanski/Hrvatski/Srpski, العربية, Shqip, Français, Italiano, Kurdî, فارسی, Polski, Română, Русский, Slovenčina, Español, Čeština, Magyar. Beim ersten Start wählt man die Sprache, später unter „Ich → App-Sprache“. Arabisch und Persisch laufen von rechts nach links. Die Texte stehen in `web/lang/<sprache>.js` und lassen sich dort leicht ändern.
+**19 App-Sprachen:** Deutsch, English, Türkçe, Bosanski, Hrvatski, Srpski, Shqip, Français, Italiano, Kurdî, Polski, Română, Русский, Slovenčina, Čeština, Magyar, Español, العربية, فارسی. Beim ersten Start wählt man die Sprache, später unter „Ich → App-Sprache“. Arabisch und Persisch laufen von rechts nach links. Die Texte stehen in `web/lang/<sprache>.js` und lassen sich dort leicht ändern.
 
 **Meine Ärzte:** Praxen aus der Suche mit dem Herz speichern und eigene Ärzte selbst eintragen (mit Fachrichtung, Telefon, Adresse, Sprachen und Notiz), nach Fachrichtung sortiert. Bleibt nur auf dem Handy, nichts geht an die Datenbank.
 
@@ -44,7 +44,7 @@ Die APK ist immer mit demselben Schlüssel signiert (`android/app/sie.keystore`)
   - zahn: `kfo` (Kieferorthopädie), `kieferchir`, `kinderzahn`
   - therapie: `psycho`, `klinpsych` (Klinische Psychologie), `physio`, `hebamme`, `ergo`, `logo`, `diaet`
   - dienst: `friseur`, `kosmetik`, `fahrschule`, `anwalt`, `steuer`, `fitness`
-- `sprachen`: z. B. `{Türkisch,Deutsch}`. Erlaubt sind Türkisch, Deutsch, BKS, Arabisch, Englisch, Albanisch, Französisch, Italienisch, Kurdisch, Persisch, Polnisch, Rumänisch, Russisch, Slowakisch, Spanisch, Tschechisch, Ungarisch.
+- `sprachen`: z. B. `{Türkisch,Deutsch}`. Erlaubt sind Türkisch, Deutsch, Bosnisch, Kroatisch, Serbisch, Arabisch, Englisch, Albanisch, Französisch, Italienisch, Kurdisch, Persisch, Polnisch, Rumänisch, Russisch, Slowakisch, Spanisch, Tschechisch, Ungarisch.
 - `kassen`: z. B. `{ÖGK,BVAEB,SVS}` (auch `Wahlärztin`, `Privat`, `KFA Wien`)
 - `lat` / `lng`: Koordinaten. Ohne sie wird der Eintrag nur über den Ortsnamen gefunden.
 - `oeffnungszeiten`: z. B. `{"mo":"08:00-14:00","di":"08:00-12:00, 14:00-18:00"}`

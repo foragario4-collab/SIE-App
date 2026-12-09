@@ -70,7 +70,7 @@
   L_therapie_hebamme: 'Moașe', K_therapie_hebamme: 'Moașă',
   L_therapie_ergo: 'Ergoterapeute', K_therapie_ergo: 'Ergoterapie',
   L_therapie_logo: 'Logopede', K_therapie_logo: 'Logopedie',
-  L_dienst_all: 'Prestatoare de servicii', K_dienst_all: 'Serviciu',
+  L_dienst_all: 'Servicii', K_dienst_all: 'Serviciu',
   L_dienst_friseur: 'Coafeze', K_dienst_friseur: 'Coafeză',
   L_dienst_kosmetik: 'Cosmeticiene', K_dienst_kosmetik: 'Cosmetică',
   L_dienst_fahrschule: 'Instructoare auto', K_dienst_fahrschule: 'Școală de șoferi',

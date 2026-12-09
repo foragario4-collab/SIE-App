@@ -70,7 +70,7 @@
   L_therapie_hebamme: 'Porodní asistentky', K_therapie_hebamme: 'Porodní asistentka',
   L_therapie_ergo: 'Ergoterapeutky', K_therapie_ergo: 'Ergoterapie',
   L_therapie_logo: 'Logopedky', K_therapie_logo: 'Logopedie',
-  L_dienst_all: 'Poskytovatelky služeb', K_dienst_all: 'Služba',
+  L_dienst_all: 'Služby', K_dienst_all: 'Služba',
   L_dienst_friseur: 'Kadeřnice', K_dienst_friseur: 'Kadeřnice',
   L_dienst_kosmetik: 'Kosmetičky', K_dienst_kosmetik: 'Kosmetika',
   L_dienst_fahrschule: 'Instruktorky autoškoly', K_dienst_fahrschule: 'Autoškola',

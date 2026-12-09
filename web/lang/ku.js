@@ -70,7 +70,7 @@
   L_therapie_hebamme: 'Pîrik', K_therapie_hebamme: 'Pîrik',
   L_therapie_ergo: 'Ergoterapîst', K_therapie_ergo: 'Ergoterapî',
   L_therapie_logo: 'Logoped', K_therapie_logo: 'Logopedî',
-  L_dienst_all: 'Pêşkêşkarên xizmetê', K_dienst_all: 'Xizmet',
+  L_dienst_all: 'Xizmet', K_dienst_all: 'Xizmet',
   L_dienst_friseur: 'Porbir', K_dienst_friseur: 'Porbir',
   L_dienst_kosmetik: 'Kozmetîkçî', K_dienst_kosmetik: 'Kozmetîk',
   L_dienst_fahrschule: 'Mamosteyên ajotinê', K_dienst_fahrschule: 'Dibistana ajotinê',

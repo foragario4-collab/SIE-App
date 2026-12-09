@@ -1,8 +1,8 @@
 (window.SIE_LANG = window.SIE_LANG || {}).bs = {
-  name: 'Bosanski / Hrvatski / Srpski', dir: 'ltr', google: 'hr',
+  name: 'Bosanski', dir: 'ltr', google: 'bs',
   hero: 'Pronađi ženu\nkojoj vjeruješ.',
   lead: 'Doktorice, terapeutkinje i više – na tvom jeziku.',
-  ph: 'npr. ginekologinja, stomatologinja …',
+  ph: 'npr. ginekologinja, zubarka …',
   suche_aria: 'Pretraga', spricht: 'Ona govori', bereiche: 'Oblasti',
   demo: 'Demo način: ključevi još nisu uneseni. Tri „primjer-ordinacije“ nisu stvarne.',
   tab_suche: 'Pretraga', tab_karte: 'Karta', tab_gemerkt: "Moji doktori", tab_ich: 'Ja',

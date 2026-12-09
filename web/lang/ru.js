@@ -70,7 +70,7 @@
   L_therapie_hebamme: 'Акушерки', K_therapie_hebamme: 'Акушерка',
   L_therapie_ergo: 'Эрготерапевты', K_therapie_ergo: 'Эрготерапия',
   L_therapie_logo: 'Логопеды', K_therapie_logo: 'Логопедия',
-  L_dienst_all: 'Специалистки по услугам', K_dienst_all: 'Услуги',
+  L_dienst_all: 'Услуги', K_dienst_all: 'Услуги',
   L_dienst_friseur: 'Парикмахеры', K_dienst_friseur: 'Парикмахер',
   L_dienst_kosmetik: 'Косметологи', K_dienst_kosmetik: 'Косметология',
   L_dienst_fahrschule: 'Инструкторы по вождению', K_dienst_fahrschule: 'Автошкола',
