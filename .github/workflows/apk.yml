@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -65,3 +68,12 @@ jobs:
         with:
           name: SIE-App-APK
           path: SIE-App.apk
+
+      - name: Als Release veröffentlichen (direkter Download am Handy)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: SIE-App ${{ github.run_number }}
+          body: APK direkt herunterladen und installieren.
+          files: SIE-App.apk
+          make_latest: true
