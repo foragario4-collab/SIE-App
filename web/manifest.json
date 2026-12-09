@@ -1,0 +1,12 @@
+{
+  "name": "SIE – Frauen finden Frauen",
+  "short_name": "SIE",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F5",
+  "theme_color": "#FAF7F5",
+  "lang": "de-AT",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
