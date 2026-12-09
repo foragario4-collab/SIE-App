@@ -108,5 +108,15 @@
   L_zahn_kieferchir: "Chirurżki szczękowe", K_zahn_kieferchir: "Chirurgia szczękowo-twarzowa",
   L_zahn_kinderzahn: "Dentystki dziecięce", K_zahn_kinderzahn: "Stomatologia dziecięca",
   L_therapie_klinpsych: "Psycholożki kliniczne", K_therapie_klinpsych: "Psychologia kliniczna",
-  L_therapie_diaet: "Dietetyczki", K_therapie_diaet: "Żywienie i dietetyka"
+  L_therapie_diaet: "Dietetyczki", K_therapie_diaet: "Żywienie i dietetyka",
+  upd_neu: "Dostępna nowa wersja",
+  upd_text: "Wersja {n} jest gotowa.",
+  upd_btn: "Aktualizuj",
+  upd_laden: "Pobieranie … {p}%",
+  upd_erlaubnis: "Zezwól SIE na instalowanie aplikacji – potem wszystko pójdzie automatycznie.",
+  upd_fehler: "Aktualizacja nie powiodła się. Spróbuj później.",
+  upd_fertig: "Teraz potwierdź instalację.",
+  upd_suchen: "Sprawdź aktualizacje",
+  upd_aktuell: "Masz najnowszą wersję.",
+  version: "Wersja"
 };

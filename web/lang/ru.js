@@ -108,5 +108,15 @@
   L_zahn_kieferchir: "Челюстно-лицевые хирурги", K_zahn_kieferchir: "Челюстно-лицевая хирургия",
   L_zahn_kinderzahn: "Детские стоматологи", K_zahn_kinderzahn: "Детская стоматология",
   L_therapie_klinpsych: "Клинические психологи", K_therapie_klinpsych: "Клиническая психология",
-  L_therapie_diaet: "Диетологи", K_therapie_diaet: "Питание и диетология"
+  L_therapie_diaet: "Диетологи", K_therapie_diaet: "Питание и диетология",
+  upd_neu: "Доступна новая версия",
+  upd_text: "Версия {n} готова.",
+  upd_btn: "Обновить",
+  upd_laden: "Загрузка … {p} %",
+  upd_erlaubnis: "Разреши SIE устанавливать приложения – дальше всё продолжится автоматически.",
+  upd_fehler: "Не удалось обновить. Попробуй позже.",
+  upd_fertig: "Теперь подтверди установку.",
+  upd_suchen: "Проверить обновления",
+  upd_aktuell: "У тебя последняя версия.",
+  version: "Версия"
 };

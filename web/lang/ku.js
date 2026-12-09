@@ -108,5 +108,15 @@
   L_zahn_kieferchir: "Cerrahên çeneyê", K_zahn_kieferchir: "Cerrahiya dev û çeneyê",
   L_zahn_kinderzahn: "Diranbijîşkên zarokan", K_zahn_kinderzahn: "Diranbijîşkiya zarokan",
   L_therapie_klinpsych: "Psîkologên klînîk", K_therapie_klinpsych: "Psîkolojiya klînîk",
-  L_therapie_diaet: "Diyetîsyen", K_therapie_diaet: "Xwarin û diyet"
+  L_therapie_diaet: "Diyetîsyen", K_therapie_diaet: "Xwarin û diyet",
+  upd_neu: "Guhertoyeke nû heye",
+  upd_text: "Guhertoya {n} amade ye.",
+  upd_btn: "Nû bike",
+  upd_laden: "Tê daxistin … %{p}",
+  upd_erlaubnis: "Destûrê bide SIE ku sepanan saz bike – paşê bi xwe berdewam dike.",
+  upd_fehler: "Nûkirin bi ser neket. Paşê dîsa biceribîne.",
+  upd_fertig: "Niha sazkirinê piştrast bike.",
+  upd_suchen: "Li nûkirinan bigere",
+  upd_aktuell: "Guhertoya herî nû li cem te ye.",
+  version: "Guherto"
 };

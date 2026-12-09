@@ -108,5 +108,15 @@
   L_zahn_kieferchir: "Kieferchirurginnen", K_zahn_kieferchir: "Kieferchirurgie",
   L_zahn_kinderzahn: "Kinderzahnärztinnen", K_zahn_kinderzahn: "Kinderzahnheilkunde",
   L_therapie_klinpsych: "Klinische Psychologinnen", K_therapie_klinpsych: "Klinische Psychologie",
-  L_therapie_diaet: "Diätologinnen", K_therapie_diaet: "Ernährung & Diätologie"
+  L_therapie_diaet: "Diätologinnen", K_therapie_diaet: "Ernährung & Diätologie",
+  upd_neu: "Neue Version verfügbar",
+  upd_text: "Version {n} ist bereit.",
+  upd_btn: "Aktualisieren",
+  upd_laden: "Wird geladen … {p} %",
+  upd_erlaubnis: "Bitte erlaube SIE, Apps zu installieren – dann geht es automatisch weiter.",
+  upd_fehler: "Update fehlgeschlagen. Bitte versuch es später nochmal.",
+  upd_fertig: "Bitte bestätige jetzt die Installation.",
+  upd_suchen: "Nach Updates suchen",
+  upd_aktuell: "Du hast die neueste Version.",
+  version: "Version"
 };

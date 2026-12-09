@@ -40,6 +40,9 @@ jobs:
         run: |
           node -e "const e=process.env; require('fs').writeFileSync('android/app/src/main/assets/www/config.js', 'window.SIE_CONFIG = ' + JSON.stringify({SUPABASE_URL: e.SUPABASE_URL || '', SUPABASE_ANON_KEY: e.SUPABASE_ANON_KEY || '', GOOGLE_API_KEY: e.GOOGLE_API_KEY || ''}) + ';\n')"
 
+      - name: Versionsnummer in die App schreiben
+        run: echo "window.SIE_BUILD = ${{ github.run_number }};" > android/app/src/main/assets/www/version.js
+
       - name: Signaturschlüssel
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -58,7 +61,17 @@ jobs:
 
       - name: APK bauen
         working-directory: android
-        run: gradle assembleRelease --no-daemon --stacktrace
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee build.log
+
+      - name: Fehler sichtbar machen
+        if: failure()
+        working-directory: android
+        run: |
+          grep -E "error:|e: |FAILURE|What went wrong|AAPT|Execution failed|Could not" build.log | head -40 | while IFS= read -r z; do echo "::error::$z"; done || true
 
       - name: APK umbenennen
         run: cp android/app/build/outputs/apk/release/app-release.apk SIE-App.apk

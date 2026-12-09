@@ -2,6 +2,9 @@ plugins {
     id 'com.android.application'
 }
 
+// Build-Nummer von GitHub = Versionsnummer (für das In-App-Update)
+def buildNr = (System.getenv('BUILD_NUMBER') ?: '1').toInteger()
+
 android {
     namespace 'at.sie.finder'
     compileSdk 34
@@ -10,8 +13,8 @@ android {
         applicationId 'at.sie.finder'
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode buildNr
+        versionName "1.0.${buildNr}"
     }
 
     // Schlüssel + Passwort kommen aus den GitHub-Secrets (siehe .github/workflows/apk.yml)
@@ -47,4 +50,5 @@ android {
 
 dependencies {
     implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.core:core:1.13.1'
 }

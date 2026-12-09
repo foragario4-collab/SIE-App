@@ -108,5 +108,15 @@
   L_zahn_kieferchir: "Oral surgeons", K_zahn_kieferchir: "Oral & maxillofacial surgery",
   L_zahn_kinderzahn: "Children’s dentists", K_zahn_kinderzahn: "Paediatric dentistry",
   L_therapie_klinpsych: "Clinical psychologists", K_therapie_klinpsych: "Clinical psychology",
-  L_therapie_diaet: "Dietitians", K_therapie_diaet: "Nutrition & dietetics"
+  L_therapie_diaet: "Dietitians", K_therapie_diaet: "Nutrition & dietetics",
+  upd_neu: "New version available",
+  upd_text: "Version {n} is ready.",
+  upd_btn: "Update",
+  upd_laden: "Downloading … {p} %",
+  upd_erlaubnis: "Please allow SIE to install apps – then it continues automatically.",
+  upd_fehler: "Update failed. Please try again later.",
+  upd_fertig: "Please confirm the installation now.",
+  upd_suchen: "Check for updates",
+  upd_aktuell: "You have the latest version.",
+  version: "Version"
 };

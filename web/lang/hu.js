@@ -108,5 +108,15 @@
   L_zahn_kieferchir: "Arc-állcsont sebészek", K_zahn_kieferchir: "Arc-állcsont sebészet",
   L_zahn_kinderzahn: "Gyermekfogorvosok", K_zahn_kinderzahn: "Gyermekfogászat",
   L_therapie_klinpsych: "Klinikai szakpszichológusok", K_therapie_klinpsych: "Klinikai pszichológia",
-  L_therapie_diaet: "Dietetikusok", K_therapie_diaet: "Táplálkozás és dietetika"
+  L_therapie_diaet: "Dietetikusok", K_therapie_diaet: "Táplálkozás és dietetika",
+  upd_neu: "Új verzió érhető el",
+  upd_text: "A(z) {n} verzió kész.",
+  upd_btn: "Frissítés",
+  upd_laden: "Letöltés … {p}%",
+  upd_erlaubnis: "Engedélyezd a SIE-nek az alkalmazások telepítését – utána magától folytatódik.",
+  upd_fehler: "A frissítés nem sikerült. Próbáld újra később.",
+  upd_fertig: "Most erősítsd meg a telepítést.",
+  upd_suchen: "Frissítések keresése",
+  upd_aktuell: "A legújabb verzió van meg.",
+  version: "Verzió"
 };

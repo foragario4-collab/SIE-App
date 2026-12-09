@@ -108,5 +108,15 @@
   L_zahn_kieferchir: "Çene cerrahları", K_zahn_kieferchir: "Ağız ve çene cerrahisi",
   L_zahn_kinderzahn: "Çocuk diş hekimleri", K_zahn_kinderzahn: "Çocuk diş hekimliği",
   L_therapie_klinpsych: "Klinik psikologlar", K_therapie_klinpsych: "Klinik psikoloji",
-  L_therapie_diaet: "Diyetisyenler", K_therapie_diaet: "Beslenme & diyet"
+  L_therapie_diaet: "Diyetisyenler", K_therapie_diaet: "Beslenme & diyet",
+  upd_neu: "Yeni sürüm mevcut",
+  upd_text: "{n} sürümü hazır.",
+  upd_btn: "Güncelle",
+  upd_laden: "İndiriliyor … %{p}",
+  upd_erlaubnis: "Lütfen SIE’nin uygulama yüklemesine izin ver – sonra otomatik devam eder.",
+  upd_fehler: "Güncelleme başarısız. Lütfen daha sonra tekrar dene.",
+  upd_fertig: "Lütfen şimdi yüklemeyi onayla.",
+  upd_suchen: "Güncellemeleri kontrol et",
+  upd_aktuell: "En yeni sürüme sahipsin.",
+  version: "Sürüm"
 };

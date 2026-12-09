@@ -108,5 +108,15 @@
   L_zahn_kieferchir: "Cirujanas maxilofaciales", K_zahn_kieferchir: "Cirugía maxilofacial",
   L_zahn_kinderzahn: "Odontopediatras", K_zahn_kinderzahn: "Odontopediatría",
   L_therapie_klinpsych: "Psicólogas clínicas", K_therapie_klinpsych: "Psicología clínica",
-  L_therapie_diaet: "Dietistas", K_therapie_diaet: "Nutrición y dietética"
+  L_therapie_diaet: "Dietistas", K_therapie_diaet: "Nutrición y dietética",
+  upd_neu: "Nueva versión disponible",
+  upd_text: "La versión {n} está lista.",
+  upd_btn: "Actualizar",
+  upd_laden: "Descargando … {p} %",
+  upd_erlaubnis: "Permite que SIE instale apps – después sigue automáticamente.",
+  upd_fehler: "La actualización falló. Inténtalo más tarde.",
+  upd_fertig: "Confirma ahora la instalación.",
+  upd_suchen: "Buscar actualizaciones",
+  upd_aktuell: "Tienes la versión más reciente.",
+  version: "Versión"
 };

@@ -108,5 +108,15 @@
   L_zahn_kieferchir: "جراحان فک و صورت", K_zahn_kieferchir: "جراحی دهان و فک",
   L_zahn_kinderzahn: "دندانپزشکان کودکان", K_zahn_kinderzahn: "دندانپزشکی کودکان",
   L_therapie_klinpsych: "روانشناسان بالینی", K_therapie_klinpsych: "روانشناسی بالینی",
-  L_therapie_diaet: "متخصصان تغذیه", K_therapie_diaet: "تغذیه و رژیم"
+  L_therapie_diaet: "متخصصان تغذیه", K_therapie_diaet: "تغذیه و رژیم",
+  upd_neu: "نسخه جدید موجود است",
+  upd_text: "نسخه {n} آماده است.",
+  upd_btn: "به‌روزرسانی",
+  upd_laden: "در حال دانلود … {p} ٪",
+  upd_erlaubnis: "لطفاً به SIE اجازه نصب برنامه بده – بعد خودکار ادامه می‌دهد.",
+  upd_fehler: "به‌روزرسانی ناموفق بود. بعداً دوباره امتحان کن.",
+  upd_fertig: "لطفاً اکنون نصب را تأیید کن.",
+  upd_suchen: "بررسی به‌روزرسانی",
+  upd_aktuell: "نسخه جدید را داری.",
+  version: "نسخه"
 };

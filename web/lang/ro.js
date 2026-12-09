@@ -108,5 +108,15 @@
   L_zahn_kieferchir: "Chirurge maxilo-faciale", K_zahn_kieferchir: "Chirurgie maxilo-facială",
   L_zahn_kinderzahn: "Stomatoloage pediatrice", K_zahn_kinderzahn: "Stomatologie pediatrică",
   L_therapie_klinpsych: "Psihologe clinice", K_therapie_klinpsych: "Psihologie clinică",
-  L_therapie_diaet: "Nutriționiste", K_therapie_diaet: "Nutriție & dietetică"
+  L_therapie_diaet: "Nutriționiste", K_therapie_diaet: "Nutriție & dietetică",
+  upd_neu: "Versiune nouă disponibilă",
+  upd_text: "Versiunea {n} este gata.",
+  upd_btn: "Actualizează",
+  upd_laden: "Se descarcă … {p} %",
+  upd_erlaubnis: "Permite aplicației SIE să instaleze aplicații – apoi continuă automat.",
+  upd_fehler: "Actualizarea a eșuat. Încearcă mai târziu.",
+  upd_fertig: "Confirmă acum instalarea.",
+  upd_suchen: "Caută actualizări",
+  upd_aktuell: "Ai cea mai nouă versiune.",
+  version: "Versiune"
 };

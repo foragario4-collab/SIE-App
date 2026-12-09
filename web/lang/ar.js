@@ -108,5 +108,15 @@
   L_zahn_kieferchir: "جراحات الفم والفكين", K_zahn_kieferchir: "جراحة الفم والفكين",
   L_zahn_kinderzahn: "طبيبات أسنان أطفال", K_zahn_kinderzahn: "طب أسنان الأطفال",
   L_therapie_klinpsych: "أخصائيات نفسيات", K_therapie_klinpsych: "علم النفس السريري",
-  L_therapie_diaet: "أخصائيات تغذية", K_therapie_diaet: "التغذية والحمية"
+  L_therapie_diaet: "أخصائيات تغذية", K_therapie_diaet: "التغذية والحمية",
+  upd_neu: "يتوفر إصدار جديد",
+  upd_text: "الإصدار {n} جاهز.",
+  upd_btn: "تحديث",
+  upd_laden: "جارٍ التنزيل … {p} %",
+  upd_erlaubnis: "يرجى السماح لتطبيق SIE بتثبيت التطبيقات – ثم يستمر تلقائياً.",
+  upd_fehler: "فشل التحديث. يرجى المحاولة لاحقاً.",
+  upd_fertig: "يرجى تأكيد التثبيت الآن.",
+  upd_suchen: "البحث عن تحديثات",
+  upd_aktuell: "لديك أحدث إصدار.",
+  version: "الإصدار"
 };

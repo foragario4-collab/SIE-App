@@ -108,5 +108,15 @@
   L_zahn_kieferchir: "Maksilofacijalne kirurginje", K_zahn_kieferchir: "Maksilofacijalna kirurgija",
   L_zahn_kinderzahn: "Dječje stomatologinje", K_zahn_kinderzahn: "Dječja stomatologija",
   L_therapie_klinpsych: "Kliničke psihologinje", K_therapie_klinpsych: "Klinička psihologija",
-  L_therapie_diaet: "Nutricionistice", K_therapie_diaet: "Prehrana i dijetetika"
+  L_therapie_diaet: "Nutricionistice", K_therapie_diaet: "Prehrana i dijetetika",
+  upd_neu: "Dostupna je nova verzija",
+  upd_text: "Verzija {n} je spremna.",
+  upd_btn: "Ažuriraj",
+  upd_laden: "Preuzimanje … {p} %",
+  upd_erlaubnis: "Dopusti aplikaciji SIE instaliranje aplikacija – zatim se automatski nastavlja.",
+  upd_fehler: "Ažuriranje nije uspjelo. Pokušaj kasnije.",
+  upd_fertig: "Sada potvrdi instalaciju.",
+  upd_suchen: "Provjeri ažuriranja",
+  upd_aktuell: "Imaš najnoviju verziju.",
+  version: "Verzija"
 };

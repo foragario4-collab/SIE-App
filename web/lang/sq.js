@@ -108,5 +108,15 @@
   L_zahn_kieferchir: "Kirurge oro-maksilofaciale", K_zahn_kieferchir: "Kirurgji oro-maksilofaciale",
   L_zahn_kinderzahn: "Dentiste për fëmijë", K_zahn_kinderzahn: "Stomatologji pediatrike",
   L_therapie_klinpsych: "Psikologe klinike", K_therapie_klinpsych: "Psikologji klinike",
-  L_therapie_diaet: "Dietologe", K_therapie_diaet: "Ushqyerje & dietologji"
+  L_therapie_diaet: "Dietologe", K_therapie_diaet: "Ushqyerje & dietologji",
+  upd_neu: "Version i ri në dispozicion",
+  upd_text: "Versioni {n} është gati.",
+  upd_btn: "Përditëso",
+  upd_laden: "Po shkarkohet … {p} %",
+  upd_erlaubnis: "Lejo SIE të instalojë aplikacione – pastaj vazhdon automatikisht.",
+  upd_fehler: "Përditësimi dështoi. Provo më vonë.",
+  upd_fertig: "Konfirmo tani instalimin.",
+  upd_suchen: "Kërko përditësime",
+  upd_aktuell: "Ke versionin më të ri.",
+  version: "Versioni"
 };

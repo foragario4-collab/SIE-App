@@ -108,5 +108,15 @@
   L_zahn_kieferchir: "Čelistní chirurgyně", K_zahn_kieferchir: "Čelistní chirurgie",
   L_zahn_kinderzahn: "Dětské zubařky", K_zahn_kinderzahn: "Dětské zubní lékařství",
   L_therapie_klinpsych: "Klinické psycholožky", K_therapie_klinpsych: "Klinická psychologie",
-  L_therapie_diaet: "Nutriční terapeutky", K_therapie_diaet: "Výživa a dietologie"
+  L_therapie_diaet: "Nutriční terapeutky", K_therapie_diaet: "Výživa a dietologie",
+  upd_neu: "Je k dispozici nová verze",
+  upd_text: "Verze {n} je připravená.",
+  upd_btn: "Aktualizovat",
+  upd_laden: "Stahuje se … {p} %",
+  upd_erlaubnis: "Povol aplikaci SIE instalovat aplikace – pak to pokračuje automaticky.",
+  upd_fehler: "Aktualizace selhala. Zkus to později.",
+  upd_fertig: "Teď potvrď instalaci.",
+  upd_suchen: "Hledat aktualizace",
+  upd_aktuell: "Máš nejnovější verzi.",
+  version: "Verze"
 };

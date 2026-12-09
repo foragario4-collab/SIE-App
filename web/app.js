@@ -16,6 +16,11 @@
   var DEMO = !HAS_SB && !HAS_G;
   var IS_APP = /SieApp/.test(navigator.userAgent);
   var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  var NATIV = window.SieNative && typeof window.SieNative.updateLaden === 'function' ? window.SieNative : null;
+  var BUILD = 0;
+  try { BUILD = NATIV ? NATIV.version() : (window.SIE_BUILD || 0); } catch (e) { BUILD = window.SIE_BUILD || 0; }
+  var RELEASE_API = 'https://api.github.com/repos/foragario4-collab/SIE-App/releases/latest';
+  var UPDATE_QUELLE = 'https://github.com/foragario4-collab/SIE-App/releases/';
 
   // ───────────────────────── Sprachen der App ─────────────────────────
   var TEXTE = window.SIE_LANG || {};
@@ -227,7 +232,8 @@
     kat: null, fach: '', q: '',
     kassen: [], offen: false, bezirk: '', radius: 25, sort: 'naehe',
     alle: [], main: [], rest: [],
-    loading: false, fehler: '', lastKey: '', gesucht: false
+    loading: false, fehler: '', lastKey: '', gesucht: false,
+    update: null, updStatus: '', updP: 0
   };
   var cache = {};       // "quelle:id" → Eintrag
   var favs = lade('sie_fav', {});
@@ -662,6 +668,61 @@
 
   function hero() { return t('hero').split('\n').map(esc).join('<br>'); }
 
+  // ───────────────────────── In-App-Update ─────────────────────────
+  function updatePruefen(manuell) {
+    if (!NATIV) return;
+    var jetzt = Date.now();
+    if (!manuell && jetzt - (lade('sie_upd_t', 0) || 0) < 6 * 3600 * 1000) {
+      var gemerkt = lade('sie_upd', null);
+      if (gemerkt && gemerkt.nr > BUILD) { S.update = gemerkt; updateAnzeigen(); }
+      return;
+    }
+    fetch(RELEASE_API, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function (d) {
+        speichere('sie_upd_t', jetzt);
+        var nr = parseInt(String(d.tag_name || '').replace(/\D/g, ''), 10) || 0;
+        var apk = (d.assets || []).filter(function (a) { return /\.apk$/i.test(a.name || ''); })[0];
+        var url = apk ? String(apk.browser_download_url || '') : '';
+        if (nr > BUILD && url.indexOf(UPDATE_QUELLE) === 0) {
+          S.update = { nr: nr, url: url };
+          speichere('sie_upd', S.update);
+        } else {
+          S.update = null;
+          speichere('sie_upd', null);
+          if (manuell) toast(t('upd_aktuell'));
+        }
+        updateAnzeigen();
+      })
+      .catch(function () { if (manuell) toast(t('upd_fehler')); });
+  }
+
+  function updateBanner() {
+    if (!S.update) return '';
+    var laeuft = S.updStatus === 'laden';
+    var unten = laeuft
+      ? '<div class="upd-bar"><i style="width:' + Math.max(3, S.updP) + '%"></i></div>'
+      : '';
+    return '<div class="upd">' +
+      '<div class="upd-t"><b>' + esc(t('upd_neu')) + '</b><span>' + esc(laeuft ? t('upd_laden', { p: S.updP }) : t('upd_text', { n: '1.0.' + S.update.nr })) + '</span>' + unten + '</div>' +
+      (laeuft ? '' : '<button type="button" data-act="upd-start">' + esc(t('upd_btn')) + '</button>') +
+      '</div>';
+  }
+
+  function updateAnzeigen() {
+    Array.prototype.forEach.call(document.querySelectorAll('.upd-slot'), function (el) { el.innerHTML = updateBanner(); });
+  }
+
+  // wird von der Android-App aufgerufen
+  window.sieUpdateStatus = function (status, p) {
+    S.updStatus = status;
+    S.updP = p || 0;
+    if (status === 'erlaubnis') toast(t('upd_erlaubnis'));
+    else if (status === 'fehler') { S.updStatus = ''; toast(t('upd_fehler')); }
+    else if (status === 'fertig') { S.updStatus = ''; toast(t('upd_fertig')); }
+    updateAnzeigen();
+  };
+
   // ───────────────────────── Seiten ─────────────────────────
   function seiteSprachwahl() {
     var aktuell = S.lang || LANG;
@@ -697,6 +758,7 @@
       '<h1 class="hero">' + hero() + '</h1>' +
       '<p class="lead">' + esc(t('lead')) + '</p>' +
       '</div>' +
+      '<div class="upd-slot">' + updateBanner() + '</div>' +
       '<form id="sform" class="searchbox" role="search">' +
       '<span style="color:#8C8188">' + IC.search(18) + '</span>' +
       '<input id="sinput" type="search" enterkeyhint="search" autocomplete="off" placeholder="' + esc(t('ph')) + '" aria-label="' + esc(t('suche_aria')) + '" value="' + esc(S.kat ? '' : S.q) + '">' +
@@ -901,6 +963,11 @@
       '<a class="link-row" href="#/vorschlagen"><span>' + esc(t('vorschlagen')) + '</span>' + IC.right() + '</a>' +
       '</div>' +
       '<div class="box">' + status(HAS_SB, t('db')) + status(HAS_G, 'Google Places') + '</div>' +
+      '<div class="upd-slot">' + updateBanner() + '</div>' +
+      '<div class="box">' +
+      '<div class="switch-row"><div>' + esc(t('version')) + '</div><div class="status" dir="ltr">' + (BUILD ? '1.0.' + BUILD : 'Web') + '</div></div>' +
+      (NATIV ? '<button type="button" class="link-row" data-act="upd-check"><span>' + esc(t('upd_suchen')) + '</span>' + IC.right() + '</button>' : '') +
+      '</div>' +
       '<div class="foot" style="margin-top:18px;line-height:19px">' + esc(t('about')) + '</div>' +
       '</div>';
   }
@@ -1215,6 +1282,13 @@
 
     switch (act) {
       case 'ui-lang': appSpracheWaehlen(v, true); break;
+      case 'upd-check': updatePruefen(true); break;
+      case 'upd-start':
+        if (NATIV && S.update) {
+          S.updStatus = 'laden'; S.updP = 0; updateAnzeigen();
+          try { NATIV.updateLaden(S.update.url); } catch (e) { window.sieUpdateStatus('fehler', 0); }
+        }
+        break;
       case 'app-sprache':
         oeffneBlatt({
           titel: t('app_sprache'), mehrfach: false, gewaehlt: [LANG],
@@ -1482,4 +1556,5 @@
   }
   if (route().name === 'ergebnisse') { location.replace('#/'); }
   zeichnen(false);
+  updatePruefen(false);
 })();

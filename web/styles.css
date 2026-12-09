@@ -175,3 +175,14 @@ h1.hero{margin:18px 0 0;font-size:30px;line-height:36px;font-weight:700;letter-s
 [dir=rtl] body,[dir=rtl] button,[dir=rtl] input,[dir=rtl] select,[dir=rtl] textarea{font-family:Inter,"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif}
 [dir=rtl] .field select{background-position:left 14px center;padding-right:14px;padding-left:40px}
 .fchip svg{margin-inline-end:-2px}
+
+/* In-App-Update */
+.upd{margin:18px 24px 0;padding:14px 14px 14px 16px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;gap:12px}
+.box + .upd-slot .upd,.upd-slot:empty{margin:0}
+.box + .upd-slot .upd{margin:16px 20px 0}
+.upd-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.upd-t b{font-size:15px}
+.upd-t span{font-size:13px;color:var(--muted)}
+.upd button{height:36px;flex:none;padding:0 14px;border-radius:18px;border:0;background:var(--accent);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.upd-bar{height:6px;border-radius:3px;background:#F1ECEF;overflow:hidden;margin-top:6px}
+.upd-bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .2s}
