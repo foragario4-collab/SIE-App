@@ -34,7 +34,7 @@ Die APK ist immer mit demselben Schlüssel signiert (`android/app/sie.keystore`)
 1. Auf supabase.com ein Projekt anlegen.
 2. **SQL Editor** → New query → Inhalt von `supabase/datenbank.sql` einfügen → **Run**.
 3. **Project Settings → API**: die „Project URL“ und den „anon public“-Schlüssel kopieren.
-4. Beides in `web/config.js` eintragen.
+4. Beides als **GitHub-Secrets** eintragen: Repo → Settings → Secrets and variables → Actions → *New repository secret*: `SUPABASE_URL` und `SUPABASE_ANON_KEY`. (Nicht in `web/config.js` schreiben – das Repo ist öffentlich.)
 
 **Einträge anlegen:** Table Editor → `anbieterinnen` → Insert row.
 
@@ -62,7 +62,8 @@ Die APK ist immer mit demselben Schlüssel signiert (`android/app/sie.keystore`)
      - `https://appassets.androidplatform.net/*` (für die APK)
      - deine Web-Adresse, z. B. `https://sie-app.pages.dev/*`
    - API-Einschränkung: nur *Places API (New)*
-4. Schlüssel in `web/config.js` bei `GOOGLE_API_KEY` eintragen.
+4. Schlüssel als GitHub-Secret `GOOGLE_API_KEY` eintragen.
+5. Unter Abrechnung → Budgets ein **Budget mit Benachrichtigung** anlegen und in der API unter Kontingente ein **Tageslimit** setzen, damit nie Kosten entstehen können.
 
 Google weiß nicht, ob dort eine Frau arbeitet oder welche Sprache sie spricht. Darum stehen Google-Treffer immer unten unter „Weitere Treffer“ und sind mit „von Google“ markiert. Über „Angaben ergänzen“ können Nutzerinnen sie in deine Datenbank vorschlagen.
 
@@ -72,4 +73,6 @@ Den Ordner `web/` z. B. bei Cloudflare Pages hochladen (Upload assets). Fertig.
 
 ---
 
-Nach jeder Änderung an `web/config.js` einfach neu auf GitHub hochladen. Die APK wird dann automatisch neu gebaut.
+**Signaturschlüssel:** Secrets `KEYSTORE_BASE64` und `KEYSTORE_PASSWORD`. Ohne sie baut GitHub mit einem Einmal-Schlüssel, und Updates lassen sich nicht drüber installieren.
+
+Nach dem Ändern von Secrets: Actions → „APK bauen“ → *Run workflow*. Dann wird die APK mit den neuen Schlüsseln gebaut.
