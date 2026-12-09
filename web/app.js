@@ -225,7 +225,8 @@
   var gespeichert = lade('sie_set', {});
   var S = {
     lang: TEXTE[gespeichert.lang] ? gespeichert.lang : '',
-    ort: gespeichert.ort || { name: 'Wien', lat: 48.2082, lng: 16.3738 },
+    eingerichtet: !!gespeichert.eingerichtet,
+    ort: (function (o) { if (o && o.standort && !o.art) { o.art = 'gps'; delete o.standort; } return o; })(gespeichert.ort) || { name: 'Wien', lat: 48.2082, lng: 16.3738 },
     nurGeprueft: !!gespeichert.nurGeprueft,
     mitGoogle: gespeichert.mitGoogle !== false,
     sprachen: Array.isArray(gespeichert.sprachen) ? sprachenNorm(gespeichert.sprachen).filter(function (s) { return SPRACHEN.indexOf(s) !== -1; }) : [],
@@ -247,11 +248,12 @@
   var formKassen = [];
 
   function einstellungenSpeichern() {
-    speichere('sie_set', { lang: S.lang, ort: S.ort, nurGeprueft: S.nurGeprueft, mitGoogle: S.mitGoogle, sprachen: S.sprachen });
+    speichere('sie_set', { lang: S.lang, eingerichtet: S.eingerichtet, ort: S.ort, nurGeprueft: S.nurGeprueft, mitGoogle: S.mitGoogle, sprachen: S.sprachen });
   }
   function istWien() { return S.ort && S.ort.name === 'Wien'; }
   function radiusKm() { return istWien() ? 15 : S.radius; }
-  function ortName() { return S.ort.standort ? t('mein_standort') : S.ort.name; }
+  function ortArt() { return S.ort.art || (S.ort.standort ? 'gps' : ''); }
+  function ortName() { return ortArt() === 'gps' ? t('mein_standort') : S.ort.name; }
 
   function setzeSprache(code) {
     LANG = TEXTE[code] ? code : 'de';
@@ -312,7 +314,7 @@
   var toastTimer = null;
   function toast(text) {
     var el = $('#toast');
-    el.textContent = text;
+    el.textContent = String(text).replace(/ …/g, '\u00a0…');
     el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2800);
@@ -551,7 +553,7 @@
   // ───────────────────────── Suche ─────────────────────────
   function suchKontext() {
     var f = S.kat ? fachInfo(S.kat, S.fach) : null;
-    var on = S.ort.standort ? '' : S.ort.name;
+    var on = ortArt() ? '' : S.ort.name;
     var basis = f ? f.q : S.q;
     return {
       kat: S.kat, fach: S.fach, q: S.q, lat: S.ort.lat, lng: S.ort.lng, ortName: on,
@@ -761,6 +763,52 @@
   };
 
   // ───────────────────────── Seiten ─────────────────────────
+  // Einrichtung: 1 App-Sprache → 2 Ort → 3 Sprache der Ärztin
+  var EIN = { schritt: 1, lang: '' };
+
+  function einLeiste(weiterOk, letzter) {
+    return '<div class="ein-leiste">' +
+      '<div class="ein-punkte" aria-hidden="true">' + [1, 2, 3].map(function (n) { return '<i' + (n === EIN.schritt ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
+      '<div class="ein-knoepfe' + (EIN.schritt === 1 ? ' einzeln' : '') + '">' +
+      (EIN.schritt > 1 ? '<button type="button" class="btn" data-act="ein-zurueck">' + esc(t('zurueck')) + '</button>' : '') +
+      '<button type="button" class="btn primary" data-act="ein-weiter"' + (weiterOk ? '' : ' disabled') + '>' + esc(letzter ? t('ein_fertig') : t('ein_weiter')) + '</button>' +
+      '</div></div>';
+  }
+
+  function seiteEinrichtung() {
+    var html = '<div class="screen ein">';
+    if (EIN.schritt === 1) {
+      var liste = APP_SPRACHEN.map(function (c) {
+        var on = c === EIN.lang;
+        return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-act="ein-lang" data-v="' + c + '" dir="ltr" aria-pressed="' + on + '"><span lang="' + c + '" dir="auto">' + esc(TEXTE[c].name) + '</span>' + IC.tick() + '</button>';
+      }).join('');
+      html += '<div class="start-head"><div class="brand">SIE</div>' +
+        '<h1 class="hero">' + (EIN.lang ? esc(t('ein_sprache_t')) : 'Sprache · Language<br>Dil · Jezik') + '</h1></div>' +
+        '<div class="box" style="margin:22px 20px 0;padding:0 16px">' + liste + '</div>' +
+        einLeiste(!!EIN.lang, false);
+    } else if (EIN.schritt === 2) {
+      var art = ortArt();
+      var karte = function (act, icon, titelText, unter, aktiv) {
+        return '<button type="button" class="ein-wahl' + (aktiv ? ' on' : '') + '" data-act="' + act + '">' +
+          '<span class="cat-ic">' + icon + '</span><span class="ein-wahl-t"><b>' + esc(titelText) + '</b><span>' + esc(unter) + '</span></span>' +
+          (aktiv ? IC.tick() : IC.right()) + '</button>';
+      };
+      html += '<div class="start-head"><div class="brand">SIE</div>' +
+        '<h1 class="hero">' + esc(t('ein_ort_t')) + '</h1><p class="lead">' + esc(t('ein_ort_sub')) + '</p></div>' +
+        '<div class="ein-liste">' +
+        karte('ein-gps', svg(18, '<circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path><circle cx="12" cy="12" r="7"></circle>'), t('ein_gps'), art === 'gps' ? t('ein_gewaehlt', { x: t('mein_standort') }) : t('ein_gps_sub'), art === 'gps') +
+        karte('ein-adresse', IC.pin(18), t('ein_adresse'), art === 'adresse' ? t('ein_gewaehlt', { x: S.ort.name }) : t('ein_adresse_sub'), art === 'adresse') +
+        karte('ort', svg(18, '<path d="M3 21h18M5 21V8l7-5 7 5v13"></path><path d="M9 21v-6h6v6"></path>'), t('ein_stadt'), !art ? t('ein_gewaehlt', { x: S.ort.name }) : t('ein_stadt_sub'), !art) +
+        '</div>' + einLeiste(true, false);
+    } else {
+      html += '<div class="start-head"><div class="brand">SIE</div>' +
+        '<h1 class="hero">' + esc(t('ein_spricht_t')) + '</h1><p class="lead">' + esc(t('ein_spricht_sub')) + '</p></div>' +
+        '<div class="section"><div class="chips">' + chipsHtml(SPRACHEN, S.sprachen, 'ein-spricht', sprachName) + '</div></div>' +
+        einLeiste(true, true);
+    }
+    return html + '</div>';
+  }
+
   function seiteSprachwahl() {
     var aktuell = S.lang || LANG;
     var liste = APP_SPRACHEN.map(function (c) {
@@ -1000,6 +1048,7 @@
       '</div>' +
       '<div class="box">' +
       '<a class="link-row" href="#/vorschlagen"><span>' + esc(t('vorschlagen')) + '</span>' + IC.right() + '</a>' +
+      '<button type="button" class="link-row" data-act="einrichtung"><span>' + esc(t('einrichtung')) + '</span>' + IC.right() + '</button>' +
       '</div>' +
       '<div class="box">' + status(HAS_SB, t('db')) + status(HAS_G, 'Google Places') + '</div>' +
       '<div class="upd-slot">' + updateBanner() + '</div>' +
@@ -1050,7 +1099,7 @@
       '<label class="field"><span>' + esc(t('adresse')) + '</span><input name="strasse" maxlength="160" autocomplete="street-address" value="' + esc(v.strasse || v.adresse || '') + '"></label>' +
       '<div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px">' +
       '<label class="field"><span>' + esc(t('v_plz')) + '</span><input name="plz" inputmode="numeric" maxlength="4" value="' + esc(v.plz || '') + '"></label>' +
-      '<label class="field"><span>' + esc(t('v_ort')) + '</span><input name="ort" maxlength="80" value="' + esc(v.ort || (S.ort.standort ? '' : S.ort.name)) + '"></label></div>' +
+      '<label class="field"><span>' + esc(t('v_ort')) + '</span><input name="ort" maxlength="80" value="' + esc(v.ort || (ortArt() ? '' : S.ort.name)) + '"></label></div>' +
       '<label class="field"><span>' + esc(t('telefon')) + '</span><input name="telefon" type="tel" dir="ltr" maxlength="40" value="' + esc(v.telefon || '') + '"></label>' +
       '<div class="field"><span>' + esc(t('spricht')) + '</span><div class="chips">' + chipsHtml(SPRACHEN, formSprachen, 'v-lang', sprachName) + '</div></div>' +
       '<div class="field"><span>' + esc(t('f_kassen')) + '</span><div class="chips">' + chipsHtml(KASSEN, formKassen, 'v-kasse', kasseName) + '</div></div>' +
@@ -1105,9 +1154,14 @@
     var app = $('#app');
     var tabbar = $('#tabbar');
 
-    if (!S.lang) {
+    document.body.classList.toggle('ein-aktiv', !S.lang || !S.eingerichtet);
+    if (!S.lang || !S.eingerichtet) {
       tabbar.style.display = 'none';
-      app.innerHTML = seiteSprachwahl();
+      var gleich = gleicheSeite && letzteRoute === 'einrichtung/' + EIN.schritt;
+      letzteRoute = 'einrichtung/' + EIN.schritt;
+      app.innerHTML = seiteEinrichtung();
+      if (gleich) { var sc0 = app.querySelector('.screen'); if (sc0) sc0.classList.add('ohne-anim'); }
+      else window.scrollTo(0, 0);
       return;
     }
     tabbar.style.display = '';
@@ -1172,6 +1226,7 @@
       app.innerHTML = seiteStart();
     }
     if (scrollen) window.scrollTo(0, 0);
+    else { var sc = app.querySelector('.screen'); if (sc) sc.classList.add('ohne-anim'); }
   }
 
   window.addEventListener('hashchange', function () {
@@ -1219,7 +1274,7 @@
         }).addTo(mapObj).bindPopup('<a href="' + profilLink(e) + '">' + esc(nameVon(e)) + '</a><br>' + esc(kurzVon(e)) + (google ? '<br><span style="color:#8A4B12">' + esc(t('tag_google')) + '</span>' : ''));
         grenzen.push([e.lat, e.lng]);
       });
-      if (S.ort.standort) Lf.circleMarker([S.ort.lat, S.ort.lng], { radius: 6, weight: 3, color: '#FFFFFF', fillColor: '#3D7BF7', fillOpacity: 1 }).addTo(mapObj);
+      if (ortArt()) Lf.circleMarker([S.ort.lat, S.ort.lng], { radius: 6, weight: 3, color: '#FFFFFF', fillColor: '#3D7BF7', fillOpacity: 1 }).addTo(mapObj);
       if (grenzen.length > 1) mapObj.fitBounds(grenzen, { padding: [36, 36], maxZoom: 15 });
       else if (grenzen.length === 1) mapObj.setView(grenzen[0], 15);
       setTimeout(function () { if (mapObj) mapObj.invalidateSize(); }, 60);
@@ -1243,15 +1298,25 @@
       var on = blatt.wahl.indexOf(op.v) !== -1;
       return '<button type="button" class="opt' + (on ? ' on' : '') + '" data-act="opt" data-v="' + esc(op.v) + '" aria-pressed="' + on + '"><span' + (op.dir ? ' dir="auto"' : '') + '>' + esc(op.t) + '</span>' + IC.tick() + '</button>';
     }).join('');
+    var kopf = '<b>' + esc(o.titel) + '</b>' +
+      (o.mehrfach ? '<span style="display:flex;gap:8px">' + (blatt.wahl.length ? '<button type="button" data-act="blatt-reset" style="color:#6B6168">' + esc(t('reset')) + '</button>' : '') + '<button type="button" data-act="blatt-ok">' + esc(t('fertig')) + '</button></span>' : '<button type="button" data-act="blatt-zu">' + esc(t('schliessen')) + '</button>');
+    var offen = document.querySelector('#sheet-root .sheet');
+    if (offen && offen.getAttribute('data-art') === 'liste') {
+      // schon offen: nur Kopf und Liste tauschen – sonst fährt das Fenster jedes Mal neu hoch
+      offen.querySelector('.sheet-h').innerHTML = kopf;
+      var sl = offen.querySelector('.sheet-list'), pos = sl.scrollTop;
+      sl.innerHTML = liste;
+      sl.scrollTop = pos;
+      return;
+    }
     $('#sheet-root').innerHTML = '<div class="sheet-bg" data-act="blatt-zu"></div>' +
-      '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(o.titel) + '"><div class="sheet-grip"></div>' +
-      '<div class="sheet-h"><b>' + esc(o.titel) + '</b>' +
-      (o.mehrfach ? '<span style="display:flex;gap:8px">' + (blatt.wahl.length ? '<button type="button" data-act="blatt-reset" style="color:#6B6168">' + esc(t('reset')) + '</button>' : '') + '<button type="button" data-act="blatt-ok">' + esc(t('fertig')) + '</button></span>' : '<button type="button" data-act="blatt-zu">' + esc(t('schliessen')) + '</button>') +
-      '</div><div class="sheet-list">' + liste + '</div></div>';
+      '<div class="sheet" data-art="liste" role="dialog" aria-modal="true" aria-label="' + esc(o.titel) + '"><div class="sheet-grip"></div>' +
+      '<div class="sheet-h">' + kopf + '</div><div class="sheet-list">' + liste + '</div></div>';
     document.body.style.overflow = 'hidden';
   }
   function schliesseBlatt() {
     blatt = null;
+    adrOffen = false;
     $('#sheet-root').innerHTML = '';
     document.body.style.overflow = '';
   }
@@ -1273,7 +1338,7 @@
     if (!navigator.geolocation) { toast(t('st_nicht')); if (fehler) fehler(); return; }
     toast(t('st_suche'));
     navigator.geolocation.getCurrentPosition(function (pos) {
-      S.ort = { name: 'Mein Standort', lat: pos.coords.latitude, lng: pos.coords.longitude, standort: true };
+      S.ort = { name: 'Mein Standort', lat: pos.coords.latitude, lng: pos.coords.longitude, art: 'gps' };
       S.bezirk = '';
       einstellungenSpeichern();
       ok();
@@ -1282,17 +1347,62 @@
     }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
   }
 
+  // Adresse suchen (OpenStreetMap / Nominatim – kein Schlüssel nötig, nur auf Knopfdruck)
+  var adrTreffer = [], adrFertig = null, adrOffen = false;
+  function adressBlatt(fertig) {
+    blatt = null;
+    adrFertig = fertig;
+    adrTreffer = [];
+    adrOffen = true;
+    $('#sheet-root').innerHTML = '<div class="sheet-bg" data-act="blatt-zu"></div>' +
+      '<div class="sheet" data-art="adresse" role="dialog" aria-modal="true" aria-label="' + esc(t('ein_adresse')) + '"><div class="sheet-grip"></div>' +
+      '<div class="sheet-h"><b>' + esc(t('ein_adresse')) + '</b><button type="button" data-act="blatt-zu">' + esc(t('schliessen')) + '</button></div>' +
+      '<form id="aform" class="adr-form" role="search"><input id="ainput" type="search" enterkeyhint="search" autocomplete="street-address" placeholder="' + esc(t('adr_ph')) + '" aria-label="' + esc(t('ein_adresse')) + '">' +
+      '<button type="submit">' + esc(t('adr_suchen')) + '</button></form>' +
+      '<div class="sheet-list" id="adr-liste"></div></div>';
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { var i = document.getElementById('ainput'); if (i) i.focus(); }, 280);
+  }
+  function adresseSuchen(text) {
+    var liste = document.getElementById('adr-liste');
+    if (!liste || !text) return;
+    liste.innerHTML = '<div class="adr-info">' + esc(t('suche_laeuft')) + '</div>';
+    var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&countrycodes=at&accept-language=' +
+      encodeURIComponent(LANG === 'de' ? 'de' : LANG + ',de') + '&q=' + encodeURIComponent(text);
+    fetch(url, { headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function (d) {
+        adrTreffer = (d || []).map(function (x) {
+          var a = x.address || {};
+          var strasse = [a.road || a.pedestrian || a.square || '', a.house_number || ''].join(' ').trim();
+          var ort = [a.postcode || '', a.city || a.town || a.village || a.municipality || ''].join(' ').trim();
+          var kurz = [strasse || x.name || '', ort].filter(Boolean).join(', ') || String(x.display_name || '').split(',').slice(0, 3).join(',');
+          return { name: kurz, lat: parseFloat(x.lat), lng: parseFloat(x.lon) };
+        }).filter(function (x) { return !isNaN(x.lat) && !isNaN(x.lng); });
+        var el = document.getElementById('adr-liste');
+        if (!el) return;
+        el.innerHTML = adrTreffer.length ? adrTreffer.map(function (x, i) {
+          return '<button type="button" class="opt" data-act="adr-wahl" data-v="' + i + '"><span style="display:flex;align-items:center;gap:10px">' + IC.pin(16) + esc(x.name) + '</span></button>';
+        }).join('') : '<div class="adr-info">' + esc(t('adr_keine')) + '</div>';
+      })
+      .catch(function () {
+        var el = document.getElementById('adr-liste');
+        if (el) el.innerHTML = '<div class="adr-info">' + esc(t('karte_fehler').split('.')[0]) + '</div>';
+      });
+  }
+
   function nachOrtwechsel() {
     if (route().name === 'ergebnisse') suchen(false); else zeichnen(true);
   }
 
   function ortBlatt() {
-    var opt = [{ v: '__standort', t: t('mein_standort') }].concat(ORTE.map(function (o) { return { v: o[0], t: o[0] }; }));
+    var opt = [{ v: '__standort', t: t('ein_gps') }, { v: '__adresse', t: t('ein_adresse') + (ortArt() === 'adresse' ? ' · ' + S.ort.name : '') }].concat(ORTE.map(function (o) { return { v: o[0], t: o[0] }; }));
     oeffneBlatt({
-      titel: t('ort_waehlen'), mehrfach: false, gewaehlt: [S.ort.standort ? '__standort' : S.ort.name], optionen: opt,
+      titel: t('ort_waehlen'), mehrfach: false, gewaehlt: [ortArt() === 'gps' ? '__standort' : ortArt() === 'adresse' ? '__adresse' : S.ort.name], optionen: opt,
       fertig: function (w) {
         var v = w[0];
         if (v === '__standort') { standortHolen(nachOrtwechsel); return; }
+        if (v === '__adresse') { adressBlatt(nachOrtwechsel); return; }
         var o = ORTE.filter(function (x) { return x[0] === v; })[0];
         if (!o) return;
         S.ort = { name: o[0], lat: o[1], lng: o[2] };
@@ -1326,6 +1436,63 @@
 
     switch (act) {
       case 'ui-lang': appSpracheWaehlen(v, true); break;
+      case 'ein-lang':
+        EIN.lang = v;
+        setzeSprache(v);
+        zeichnen(true);
+        break;
+      case 'ein-weiter':
+        if (EIN.schritt === 1) {
+          if (!EIN.lang) break;
+          S.lang = EIN.lang;
+          einstellungenSpeichern();
+          EIN.schritt = 2;
+        } else if (EIN.schritt === 2) {
+          EIN.schritt = 3;
+        } else {
+          S.eingerichtet = true;
+          einstellungenSpeichern();
+          S.lastKey = '';
+          if (location.hash && location.hash !== '#/') location.hash = '#/';
+        }
+        zeichnen(false);
+        break;
+      case 'ein-zurueck':
+        if (EIN.schritt > 1) EIN.schritt--;
+        zeichnen(false);
+        break;
+      case 'ein-gps':
+        standortHolen(function () { zeichnen(true); });
+        break;
+      case 'ein-adresse':
+        adressBlatt(function () { zeichnen(true); });
+        break;
+      case 'ein-spricht': {
+        var ix = S.sprachen.indexOf(v);
+        if (ix === -1) S.sprachen.push(v); else S.sprachen.splice(ix, 1);
+        einstellungenSpeichern();
+        el.classList.toggle('on', ix === -1);
+        el.setAttribute('aria-pressed', String(ix === -1));
+        break;
+      }
+      case 'adr-wahl': {
+        var tr = adrTreffer[parseInt(v, 10)];
+        if (!tr) break;
+        S.ort = { name: tr.name, lat: tr.lat, lng: tr.lng, art: 'adresse' };
+        S.bezirk = '';
+        einstellungenSpeichern();
+        var nach = adrFertig;
+        schliesseBlatt();
+        if (nach) nach();
+        break;
+      }
+      case 'einrichtung':
+        S.eingerichtet = false;
+        EIN.schritt = 1;
+        EIN.lang = S.lang;
+        einstellungenSpeichern();
+        zeichnen(false);
+        break;
       case 'upd-check': updatePruefen(true); break;
       case 'upd-start':
         if (NATIV && S.update) {
@@ -1427,7 +1594,7 @@
           optionen: SORTEN.map(function (s) { return { v: s, t: t('s_' + s) }; }),
           fertig: function (w) {
             S.sort = w[0] || 'naehe';
-            if (S.sort === 'naehe' && !S.ort.standort) {
+            if (S.sort === 'naehe' && !ortArt()) {
               standortHolen(function () { suchen(false); }, function () { toast(t('st_center')); filtern(); });
             } else filtern();
           }
@@ -1492,7 +1659,7 @@
   });
 
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && blatt) schliesseBlatt();
+    if (ev.key === 'Escape' && (blatt || adrOffen)) schliesseBlatt();
   });
 
   document.addEventListener('change', function (ev) {
@@ -1505,6 +1672,12 @@
   document.addEventListener('submit', function (ev) {
     var form = ev.target;
     var fid = form.getAttribute('id');
+    if (fid === 'aform') {
+      ev.preventDefault();
+      var ai = document.getElementById('ainput');
+      if (ai) { ai.blur(); adresseSuchen(ai.value.trim()); }
+      return;
+    }
     if (fid === 'sform') {
       ev.preventDefault();
       var inp = document.getElementById('sinput');
@@ -1593,6 +1766,7 @@
   });
 
   // ───────────────────────── Start ─────────────────────────
+  if (S.lang && gespeichert.eingerichtet === undefined) { S.eingerichtet = true; einstellungenSpeichern(); }
   setzeSprache(S.lang || 'de');
   if (!S.lang) {
     // Vorschlag aus der Handy-Sprache, die Auswahl trifft aber die Nutzerin

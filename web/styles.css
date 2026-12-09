@@ -186,3 +186,34 @@ h1.hero{margin:18px 0 0;font-size:30px;line-height:36px;font-weight:700;letter-s
 .upd button{height:36px;flex:none;padding:0 14px;border-radius:18px;border:0;background:var(--accent);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
 .upd-bar{height:6px;border-radius:3px;background:#F1ECEF;overflow:hidden;margin-top:6px}
 .upd-bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .2s}
+
+/* Seite nur aktualisiert → nicht neu einfliegen lassen */
+.screen.ohne-anim{animation:none}
+
+/* Einrichtung beim ersten Start */
+.screen.ein{padding-bottom:calc(128px + var(--bottom))}
+.ein-leiste{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 20px calc(14px + var(--bottom));background:rgba(250,247,245,.94);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid #EFE8EC}
+.ein-leiste > *{max-width:480px;margin-left:auto;margin-right:auto}
+.ein-punkte{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
+.ein-punkte i{width:6px;height:6px;border-radius:3px;background:#D9D0D5;transition:width .2s,background .2s}
+.ein-punkte i.on{width:18px;background:var(--accent)}
+.ein-knoepfe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+.ein-knoepfe.einzeln{grid-template-columns:minmax(0,1fr)}
+.ein-knoepfe .btn:disabled{opacity:.4}
+.ein-liste{padding:22px 20px 0;display:flex;flex-direction:column;gap:10px}
+.ein-wahl{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:18px;border:1.5px solid transparent;background:var(--card);box-shadow:var(--shadow);text-align:start;color:var(--ink)}
+.ein-wahl.on{border-color:var(--accent)}
+.ein-wahl .cat-ic{flex:none}
+.ein-wahl .tick{visibility:visible;color:var(--accent)}
+.ein-wahl-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ein-wahl-t b{font-size:16px;font-weight:600}
+.ein-wahl-t span{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Adresse suchen */
+.adr-form{display:flex;gap:8px;padding:4px 20px 12px}
+.adr-form input{flex:1;min-width:0;height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:16px;outline:0}
+.adr-form input:focus{border-color:var(--accent)}
+.adr-form button{height:48px;padding:0 16px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-size:15px;font-weight:600}
+.adr-info{padding:18px 4px;color:var(--muted);font-size:14px;text-align:center}
+.sheet[data-art="adresse"]{min-height:52vh}
+body.ein-aktiv .toast{bottom:calc(132px + var(--bottom))}
